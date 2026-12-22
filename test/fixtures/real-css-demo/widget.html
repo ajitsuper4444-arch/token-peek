@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Embedded widget (same-origin iframe)</title>
+<style>
+  :root {
+    --widget-accent: #7c3aed;
+    --widget-radius: 14px;
+    --widget-shadow: 0 8px 24px rgba(124, 58, 237, .35);
+  }
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #faf5ff; }
+  .widget-card {
+    margin: 14px;
+    padding: 16px 18px;
+    background: var(--widget-accent);
+    color: #fff;
+    border-radius: var(--widget-radius);
+    box-shadow: var(--widget-shadow);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="widget-card" id="widget-target">Embedded widget (its own stylesheet)</div>
+</body>
+</html>

@@ -456,6 +456,42 @@ and execute what's actually accessible:
   owner finds more candidates, but not worth submitting to a mismatched
   directory just to have another entry in this log.
 
+### 2026-12-22, same day — real demo recorded and published
+
+Per the owner's next-stage instruction ("Finish the 60–90 second product
+demonstration and publish it on the landing page"):
+
+- **Re-recorded the product demo end-to-end** against the real,
+  unmodified extension (`test/record-demo.js`, now self-contained via
+  the same `build-test-extension.js` / `static-server.js` helpers used
+  by `real-site-test.js`, no manual setup needed to reproduce it).
+- **Removed a dishonesty risk from the old recording**: the previous
+  version staged an unlock of the Pro/Tailwind-export UI by writing
+  directly to `chrome.storage.local` — something a real visitor can't
+  do, since Pro billing isn't wired up yet. That scene is gone.
+- **Added a new scene that didn't exist when the old demo was
+  recorded**: inspecting an element inside a same-origin `<iframe>`,
+  showing the panel resolve that frame's own, separate custom
+  properties. This reflects real product capability added earlier in
+  this project's history, not a new feature added just for the video.
+- **Caught and fixed a bug while rebuilding this scene**: the first
+  attempt drove the iframe click by reading `boundingBox()` on the
+  element and clicking at those page coordinates — this intermittently
+  missed the iframe's content and the panel would show plain `<body>`
+  defaults instead of the widget's real styles. Fixed by driving the
+  click through Puppeteer's own frame-scoped `hover()`/`click()`
+  instead of manual coordinate math. Verified by inspecting the
+  captured frames directly: the corrected recording shows the widget's
+  real resolved styles (`rgb(124, 58, 237)` background,
+  `-apple-system` font stack, `14px` border-radius).
+- Re-timed the holds so the final video runs **65.4 seconds**
+  (`ffprobe`-verified), inside the 60–90s target, encoded with
+  `ffmpeg` (`libx264`, `+faststart` for web playback).
+- Full 37-check test suite re-run clean after these changes.
+- **Published**: replaced the landing page's `demo.mp4` with this
+  recording (same path, so the existing Dev.to link and landing-page
+  embed need no further edits).
+
 ## Remaining work before public launch
 
 - [x] Security/code-quality audit (see section above)

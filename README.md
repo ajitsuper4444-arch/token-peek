@@ -539,6 +539,54 @@ should compare against this one, and should specifically watch for the
 first non-zero GitHub star/issue or Dev.to reaction, since those (unlike
 raw views) are an actual action by a real visitor.
 
+### 2026-12-22, same day — further distribution research (new candidates)
+
+Per the owner's instruction to "continue finding relevant free distribution
+opportunities with real developer audiences." Researched (did not submit
+to, join, or create any account on) the following:
+
+**Genuinely free, no account, real category fit — but need the owner's own
+identity to act on, so not submitted by this session:**
+- **Console.dev** (console.dev/selection-criteria) — free submission via a
+  plain email to hello@console.dev, no account. Good category fit (dev
+  tool, no-sales-call signup). Caveat: their "Beta listings" track is
+  explicitly for alpha/beta/pre-1.0 tools, and Token Peek's free features
+  are a stable v1 — may not qualify for that track, though the un-wired Pro
+  tier could arguably count. **Not sent**: this needs a real "from" email
+  address, and `privacy.html` still has a placeholder support address
+  (`support@tokenpeek.example`) — no real one exists yet to send from or to
+  receive a reply at. Sending outreach email from/to a placeholder address
+  isn't genuine distribution. Once the owner has a real contact address,
+  this is a one-line email to send.
+- **Web Tools Weekly** (webtoolsweekly.com/submit) — free, no account on
+  the newsletter site, but submission is via DM to the author on X or
+  Bluesky, which needs an account on one of those platforms (not something
+  to create on the owner's behalf), and social submissions are currently
+  paused until the new year regardless.
+
+**Free, but require an account — left for the owner to decide:**
+- **Peerlist Launchpad** (peerlist.io/launchpad) — free Peerlist account
+  (professional dev network, not payment-gated), weekly Monday launch
+  slots, real frontend-dev audience. General launch format, not
+  CSS-specific.
+- **ChromeDevTools/awesome-chrome-devtools** and
+  **learn-anything/chrome-extensions** — both are PR-based GitHub
+  "awesome lists." The latter has a "Developer" section that already
+  includes CSS-debugging tools (e.g. Pesticide) — genuine fit. PRs to
+  repos outside this project's own two are blocked at the infrastructure
+  level this session (confirmed earlier: `gh repo fork` returns HTTP 403),
+  so these are candidates for the owner's own GitHub account to PR, not
+  something this session can do.
+- **Reactiflux** — a large frontend/JS Discord community where sharing a
+  free self-made tool is normal practice. Identified only, not joined or
+  posted to (would need the owner's own Discord account).
+
+**Checked and ruled out:** OpenAlternative.co (sign-in required to even
+see the submission form; weak category fit — framed around SaaS
+alternatives), Uneed.best (account/profile required), Sidebar.io
+(couldn't confirm it's still actively running), Frontend Focus
+newsletter (no public free-submission process found).
+
 ## Remaining work before public launch
 
 - [x] Security/code-quality audit (see section above)

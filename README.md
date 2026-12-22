@@ -702,6 +702,25 @@ have cloned or forked the repo between the original exposure and this
 fix would still have the old data in their own copy — nothing on our
 side can reach into someone else's clone.)
 
+### 2026-12-22, same day — GitHub Support ticket filed to purge the dangling commit
+
+With the owner's explicit authorization, submitted a request to GitHub
+Support to purge the cached, unreachable commit `dc0ae6d` (full SHA
+`dc0ae6d4df48b856071dc4919fd49a8d4e15067a`). Used GitHub's own
+dedicated "Clear cached views with our Virtual Agent" flow on the
+Repositories support page — a better fit than the generic contact form
+(none of whose categories matched this situation) — which:
+
+- Confirmed the commit was not part of any pull request.
+- Took the exact `github.com/.../commit/<sha>` URL and an explanation
+  (accidental personal-email commit, history already rewritten and
+  force-pushed, old commit still reachable by direct SHA via the API
+  and raw.githubusercontent.com).
+- Responded: **"Ticket created, we'll update you once we've clear the
+  cached views."**
+
+No reply/resolution yet — this stays open until GitHub confirms.
+
 ## Remaining work before public launch
 
 - [x] Security/code-quality audit (see section above)

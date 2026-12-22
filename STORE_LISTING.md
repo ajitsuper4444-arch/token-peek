@@ -81,6 +81,12 @@ via `chrome.storage.local` for this screenshot only; it never touched
 billing, Stripe, or any real account.
 
 ## Support email
-**[redacted-personal-email]** — now live on `privacy.html`'s Contact
-section. Use the same address for the Chrome Web Store listing's own
-support-email field when the Store submission happens.
+GitHub Issues (https://github.com/ajitsuper4444-arch/token-peek/issues/new)
+is the official public support channel — see `privacy.html`'s Contact
+section. The owner does not want their personal email published on
+public-facing pages or used for business communications without
+explicit per-use approval, so no email address is set here. The Chrome
+Web Store listing's own support-email field (a separate, not
+necessarily public, Google-facing field) needs the owner's explicit
+decision on what to put there when the Store submission happens — do
+not fill it in with the owner's personal address without asking first.

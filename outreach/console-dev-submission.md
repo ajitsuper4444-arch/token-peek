@@ -1,9 +1,11 @@
 # Console.dev submission email
 
-**Status: SENT** — 2026-12-22, to hello@console.dev, from
-[redacted-personal-email] (the real address the owner provided). Gmail
-message id `1a29d22582cbdb2d`. No reply yet; next evidence snapshot
-should check for one.
+**Status: SENT** — 2026-12-22, to hello@console.dev, from the owner's
+personal Gmail address (provided once, with explicit approval, for this
+single send — redacted here and everywhere else in this repo per the
+owner's instruction that it not be published or reused without approval
+each time). Gmail message id `1a29d22582cbdb2d`. No reply yet; next
+evidence snapshot should check for one.
 
 Per Console.dev's own submission criteria (console.dev/selection-criteria):
 a plain email to hello@console.dev, no account needed. Their site also
@@ -15,7 +17,7 @@ back saying it doesn't fit beta, that's a fine, honest outcome.
 ---
 
 **To:** hello@console.dev
-**From:** [redacted-personal-email]
+**From:** [owner's personal address — redacted from this file]
 **Subject:** Tool submission: Token Peek — CSS & design-token extractor (free, open source)
 
 **Body:**
@@ -53,9 +55,13 @@ Happy to answer any questions.
 
 Thanks,
 Token Peek
-[redacted-personal-email]
+[owner's personal address — redacted from this file]
 
 ---
 
 Sent as drafted above, signed generically ("Token Peek") rather than
-guessing the owner's name, since it wasn't provided.
+guessing the owner's name, since it wasn't provided. The actual sent
+email did include the real address as the reply-to/sign-off, since a
+reply address is unavoidable for someone to respond; it is only
+redacted from this repository file, per the owner's instruction not to
+publish it.

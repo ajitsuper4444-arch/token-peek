@@ -610,20 +610,45 @@ Console.dev submission for their approval rather than send it blind:
   documented in the previous entry.
 - Full test suite re-run clean (37/37) after the `privacy.html` edit.
 
-### 2026-12-22, same day — real contact email added, Console.dev email sent
+### 2026-12-22, same day — real contact email provided, Console.dev email sent
 
-The owner provided a real address: [redacted-personal-email].
+The owner provided a real personal address, used once to send the
+Console.dev submission below (with explicit go-ahead), from the
+connected Gmail account.
 
-- `privacy.html`'s Contact section now lists this real address (alongside
-  the existing GitHub issues link), replacing the earlier GitHub-only
-  interim state.
-- `STORE_LISTING.md` updated to use it for the future Chrome Web Store
-  listing's support-email field.
-- **Console.dev submission sent** — 2026-12-22, to hello@console.dev,
-  from the owner's Gmail (via the connected Gmail connector, with the
-  owner's explicit go-ahead). Full text in
-  `outreach/console-dev-submission.md`. No reply yet.
-- Full test suite re-run clean (37/37).
+- **Console.dev submission sent** — 2026-12-22, to hello@console.dev.
+  Full text in `outreach/console-dev-submission.md` (address redacted
+  there too — see correction below). No reply yet.
+
+### 2026-12-22, same day — correction: personal email wrongly published, removed
+
+The owner's personal address was mistakenly added to `privacy.html` and
+`STORE_LISTING.md` as a public contact method. The owner explicitly did
+not want their personal email published, only used once (with approval)
+for the Console.dev outreach. This was a mistake on my part, corrected
+immediately:
+
+- `privacy.html`'s Contact section reverted to GitHub Issues only (the
+  official public support channel) — the personal address removed
+  entirely.
+- `STORE_LISTING.md` updated: no email address set there either; the
+  Chrome Web Store's own support-email field is left for the owner's
+  explicit decision when the Store submission actually happens, not
+  filled in by default with their personal address.
+- Checked the whole repository for other occurrences of the address
+  (`grep -rl` across all tracked files) and removed/redacted every one,
+  including in this log and in `outreach/console-dev-submission.md`.
+- The Console.dev email that was already sent is **not** being
+  resent or retracted — the owner's instruction was to keep it as sent,
+  not send another, and there's no way to unsend an email already
+  delivered to a third party.
+- Full test suite re-run clean (37/37) after these edits, and the live
+  site re-verified to confirm the personal address is no longer present
+  anywhere public-facing.
+- **Standing rule going forward, per the owner's explicit instruction**:
+  the owner's personal email is not to be published anywhere
+  public-facing, and is not to be used for any future business
+  communication without their explicit approval each time.
 
 ## Remaining work before public launch
 

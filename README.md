@@ -511,6 +511,34 @@ mechanism":
 - Regenerated `docs/screenshots/popup-ui.png` to reflect the change.
 - Full test suite re-run clean (37/37) after the popup edit.
 
+### 2026-12-22, same day — fresh evidence snapshot
+
+Per the owner's instruction to "identify evidence of actual installations,
+usage and willingness to pay." Pulled directly from each platform's own
+stats, not estimated:
+
+| Channel | Metric | Value |
+|---|---|---|
+| dev.to (tokenpeek_dev post) | Views (all-time, dev.to's own bucketed display) | **< 25** (up from the earlier `0` snapshot — some real traffic has arrived, but dev.to only shows a bucket, not an exact count) |
+| dev.to | Reactions | 0 |
+| dev.to | Comments | 0 |
+| GitHub (ajitsuper4444-arch/token-peek) | Stars | 0 |
+| GitHub | Open issues | 0 |
+| GitHub | Forks | 0 |
+| ZIP downloads | — | Not independently measurable (no paid Vercel Analytics — unchanged gap, not estimated) |
+| TOOOLS.design | Listing status | Still pending review (tracked without repeated checks, per instruction — not re-checked this pass) |
+
+**Reading this honestly**: there is now a small, real signal of someone
+reading the Dev.to post (under 25 views) where before there was exactly
+zero — but no stars, no issues, no forks, no reactions, and no
+installations or Pro interest can be confirmed from this alone, since a
+page view isn't a download and isn't usage. This is not evidence of
+product-market fit or of its absence; it's one data point, consistent
+with "early days on one platform," not a verdict. The next snapshot
+should compare against this one, and should specifically watch for the
+first non-zero GitHub star/issue or Dev.to reaction, since those (unlike
+raw views) are an actual action by a real visitor.
+
 ## Remaining work before public launch
 
 - [x] Security/code-quality audit (see section above)

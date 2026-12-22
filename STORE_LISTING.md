@@ -51,7 +51,8 @@ tools skip entirely.
 
 **Pro ($4/month — not yet available for purchase)**
 - One-click export as a ready-to-paste `tailwind.config.js` colors block
-- Priority email support
+
+(Support for free and Pro alike is via GitHub Issues — see below — not a Pro-exclusive perk.)
 
 **Privacy**
 Token Peek only runs when you ask it to, on the page you're looking at.

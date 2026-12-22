@@ -1130,6 +1130,66 @@ Per the owner's instructions after a real Edge functional test passed
 - No changes to the extension itself (manifest, background script,
   content scripts, popup) or to the v1.0.0 release ZIP.
 
+### 2026-12-22, same day — Show and tell published, second distribution round, verification pass
+
+- **`microsoft/MicrosoftEdge-Extensions` "Show and tell" published**:
+  after the owner reviewed the draft and supplied their own final
+  title/body, posted as
+  [Discussion #1006](https://github.com/microsoft/MicrosoftEdge-Extensions/discussions/1006).
+  States plainly that the Edge Store listing is still in review and
+  install today is manual (Chrome + Edge Developer Mode); no Store
+  availability claim, no personal email, no code/ZIP/website changes.
+- **Second distribution round — 5 candidates researched, verified
+  against each platform's actual submission rules before acting**:
+  1. `markodenic/awesome-devtools` — **ruled out**. Its live submission
+     site (awesomedevtools.com) currently redirects to an unrelated
+     ad-tech domain (`cf.great-globe.site`), a sign the domain has
+     lapsed or been repurposed. Nothing was submitted there.
+  2. `sindresorhus/awesome-design-tools` — does not exist (guessed
+     repo path was wrong); ruled out.
+  3. `BraveOPotato/NoSignups` (formerly FckSignups; curated, GitHub-
+     hosted list of browser tools that need no account) — genuine fit
+     given Token Peek's free tier needs no account either. Submitted
+     via its GitHub issue template, owner's existing identity, no
+     email: [Issue #2968](https://github.com/BraveOPotato/NoSignups/issues/2968).
+  4. `devtoolsd/devtoolsd` (devtools.directory — open, MIT-licensed,
+     actively maintained wiki; PR-based, documented schema, a
+     validator script, explicit "personal projects welcome if
+     genuinely useful") — forked, added
+     `content/tools/token-peek.md` (categories: design, debugging;
+     conservative rank 35 as a newcomer), opened
+     [PR #163](https://github.com/devtoolsd/devtoolsd/pull/163)
+     against the real upstream repo (first attempt mistakenly targeted
+     the owner's own fork; caught and closed before being pointed out,
+     then redone correctly).
+  5. Hacker News Show HN and a DEV.to article — **drafted only, not
+     submitted**: Show HN needs a new account, and the owner later
+     confirmed a Token Peek article already exists on DEV Community,
+     so no second one was drafted or published. Per the owner's
+     explicit instruction, Show HN was not retried.
+- **Verification pass**: re-opened every item below and confirmed it
+  live, public, and correctly scoped — Issue #2968 (open, labeled
+  `tool-submission`), PR #163 (open, correctly `devtoolsd:main` ←
+  `ajitsuper4444-arch:ajitsuper4444-arch-patch-1`, not the earlier
+  mis-scoped fork-internal PR), Discussion #1006, PR #168 (still open,
+  0 comments), Issue #307 (still open, 0 comments), and the Edge
+  Add-ons review status (Partner Center: still "In review").
+- **Measurement, without spending money or collecting unnecessary
+  personal data**: identified and confirmed working three channels
+  that need no new code, no website change, and no data collection
+  beyond what the platforms already provide to the owner alone —
+  (1) the Chrome Web Store's and Microsoft Edge Add-ons' own developer
+  dashboards, once each listing is live, which report install/active-
+  user counts natively; (2) the GitHub repo's own Insights → Traffic
+  page (clone count, unique cloners, visitor count, referrers —
+  owner-only, free, zero setup; checked live today, currently 0 across
+  the board, an honest baseline before wider distribution lands);
+  (3) GitHub Issues, already the stated support channel, as the
+  feedback mechanism. No telemetry, analytics script, or new account
+  was added or proposed, consistent with keeping v1.0.0 feature-frozen.
+- No changes to the extension itself (manifest, background script,
+  content scripts, popup), the v1.0.0 release ZIP, or the live website.
+
 ## Project structure
 
 ```

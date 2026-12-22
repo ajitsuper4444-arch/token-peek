@@ -6,6 +6,14 @@ config or design-tokens JSON. Free tier is fully functional for
 inspection + copy; Pro ($4/mo, Stripe-billed) unlocks the Tailwind/JSON
 export.
 
+**Status: Version 1 baseline, public beta (2026-12-22).** Feature
+development is frozen as of commit `989cc22` (tagged `v1.0.0-beta`
+locally; pushed as the branch `v1-baseline-marker` since this session's
+GitHub App permissions allow branch pushes but reject tag pushes with an
+HTTP 403 — a scope restriction, not something worked around). From here,
+only a critical defect reported by an actual user gets a code change;
+everything else is distribution, not development.
+
 ## Why this business, and why now
 
 This project followed an exhaustive, evidence-based business-selection
@@ -206,6 +214,55 @@ Findings, all fixed (not just logged):
    a new, separate Vercel project (`token-peek`, team `examsolves`) —
    `xyrello`/`examsolves`/`neetjeerankpredictor` untouched. Live at
    **https://token-peek.vercel.app**.
+5. **New account creation on any further distribution platform** (tried:
+   Hashnode) needs an email only the owner can receive and verify — same
+   pattern as the `tokenpeek_dev` Dev.to account, which the owner created
+   themselves. Hashnode's onboarding form was reached and reviewed
+   (`/onboard`, step 1 of 2 — name/email/username), but no account was
+   created: I don't have an email address to put there, and fabricating
+   one would be a fake identity, which is explicitly out of bounds.
+   Content for a Hashnode cross-post can be drafted whenever the owner
+   creates the account (the Dev.to post's body is a ready starting
+   point), the same way the Dev.to post itself was handled.
+6. **Git tag push (`v1.0.0-beta`) returns HTTP 403** — this session's
+   GitHub App permissions allow pushing branches but reject pushing
+   tags. Not routed around; the same commit is marked instead via the
+   `v1-baseline-marker` branch, pushed successfully, plus the "Status"
+   line at the top of this file.
+
+## Evidence log (public-beta distribution phase)
+
+Append-only, dated snapshots of actual measured response — not
+impressions, likes, or anything that could be mistaken for demand. Pull
+these numbers from each platform's own stats page / `gh api`, don't
+estimate them.
+
+### 2026-12-22, ~6–12h after Dev.to publish
+
+| Channel | Metric | Value |
+|---|---|---|
+| dev.to (tokenpeek_dev post) | Readers (all-time) | 0 |
+| dev.to | Reactions | 0 |
+| dev.to | Comments | 0 |
+| dev.to | Bookmarks | 0 |
+| GitHub (ajitsuper4444-arch/token-peek) | Stars | 0 |
+| GitHub | Open issues | 0 |
+| GitHub | Forks | 0 |
+| GitHub | Traffic — views (14d) | 0 |
+| GitHub | Traffic — clones (14d) | 0 |
+| GitHub | Traffic — referrers | none |
+| ZIP downloads | — | Not independently measurable (no paid
+Vercel Analytics; see "Known blockers" — this stays an honest gap, not
+estimated) |
+
+**Reading this honestly:** zero across every channel, this early, with
+only one post on one platform, is not a failure signal — it's too small
+a sample and too short a window to be either. It is also not evidence of
+demand. Distribution so far is narrower than the original 3-platform
+plan (HN blocked for new accounts, Reddit tool-blocked, Indie Hackers'
+Google sign-in broken — see commit history for the detailed record of
+each). The next dated entry in this log should compare against this
+baseline, not against assumptions.
 
 ## Remaining work before public launch
 

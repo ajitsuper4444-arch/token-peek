@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Token Peek — CSS & Design Token Extractor for Chrome</title>
+<title>Token Peek — CSS & Design Token Extractor for Chrome & Edge</title>
 <meta name="description" content="Hover any element on any page to see its computed styles and resolved CSS custom properties, then copy any value or the whole result as JSON instantly. A Tailwind config export is planned for Pro." />
 <style>
   :root { --bg:#0f1115; --panel:#161922; --ink:#e6e8ec; --muted:#9aa0ad; --accent:#6366f1; }
@@ -33,14 +33,14 @@
 </head>
 <body>
 <div class="wrap">
-  <p style="display:inline-block; background:#2a2140; color:#c4b5fd; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; margin:0 0 16px;">Early preview — not yet on the Chrome Web Store</p>
+  <p style="display:inline-block; background:#2a2140; color:#c4b5fd; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; margin:0 0 16px;">Early preview — submitted to the Microsoft Edge Add-ons store (in review); not yet on the Chrome Web Store</p>
   <h1>See the CSS behind anything. Copy it in one click.</h1>
-  <p class="lead">Token Peek is a Chrome extension for developers: hover any element on any live page to see its computed styles and resolved CSS custom properties, then copy any value — or the whole result as JSON — instantly. (A one-click Tailwind config export is planned for Pro, not yet purchasable.)</p>
+  <p class="lead">Token Peek is a browser extension for developers, built for Chrome and Microsoft Edge: hover any element on any live page to see its computed styles and resolved CSS custom properties, then copy any value — or the whole result as JSON — instantly. (A one-click Tailwind config export is planned for Pro, not yet purchasable.)</p>
   <div class="cta" style="margin-bottom:12px;">
     <a class="btn primary" href="#demo">Watch the 90-second demo</a>
     <a class="btn secondary" href="/token-peek-extension.zip" download>Download the extension (.zip)</a>
   </div>
-  <p style="color:var(--muted); font-size:13px; margin:0 0 56px;"><a href="#try-it" style="color:var(--muted);">Install steps ↓</a> — 2 minutes, no Chrome Web Store account needed.</p>
+  <p style="color:var(--muted); font-size:13px; margin:0 0 56px;"><a href="#try-it" style="color:var(--muted);">Install steps ↓</a> — 2 minutes, no Chrome Web Store or Microsoft Edge Add-ons account needed for the manual install.</p>
 
   <div id="demo" style="margin-bottom:56px;">
     <video controls preload="metadata" poster="" style="width:100%; border-radius:12px; background:#000; display:block;">
@@ -71,14 +71,16 @@
 
   <div class="card" style="margin-bottom:56px;">
     <h3 style="font-size:16px; margin-bottom:10px;">Where this stands right now</h3>
-    <p style="margin-bottom:10px;">This is an early, unproven preview — not yet submitted to the Chrome Web Store. We're testing whether this solves a real enough problem before investing further. Current limitations: same-origin iframes are inspectable, but cross-origin iframes and open Shadow DOM subtrees aren't yet; the computed-properties list now covers ~50 common properties but is still curated (not an exhaustive CSSOM dump); and Pro billing isn't wired up yet.</p>
+    <p style="margin-bottom:10px;">This is an early, unproven preview. It's submitted to the Microsoft Edge Add-ons store and awaiting review; it hasn't been submitted to the Chrome Web Store yet. We're testing whether this solves a real enough problem before investing further. Current limitations: same-origin iframes are inspectable, but cross-origin iframes and open Shadow DOM subtrees aren't yet; the computed-properties list now covers ~50 common properties but is still curated (not an exhaustive CSSOM dump); and Pro billing isn't wired up yet.</p>
     <p style="margin:0;">If you try it, we'd genuinely like to know: did it save you real time, what's missing, and would a one-click Tailwind config export be worth paying for? (Copying the result as JSON is already free.) <a href="https://github.com/ajitsuper4444-arch/token-peek/issues/new" style="color:var(--ink);">Open an issue</a> — bug reports, feature requests, and "I'd pay for X" are all welcome.</p>
   </div>
 
   <div class="card" id="try-it" style="margin-bottom:56px;">
-    <h3 style="font-size:16px; margin-bottom:10px;">Try it now — optional manual install</h3>
-    <p style="margin-bottom:10px;">No Chrome Web Store listing yet, so this is a 2-minute manual install, not a one-click add:</p>
-    <ol style="color:var(--muted); font-size:14px; line-height:1.7; margin:0 0 14px; padding-left:20px;">
+    <h3 style="font-size:16px; margin-bottom:10px;">Try it now — manual install (both browsers)</h3>
+    <p style="margin-bottom:14px;">Neither store listing is live yet, so right now this is a 2-minute manual install using your browser's own Developer Mode — not a one-click add. Pick your browser below.</p>
+
+    <p style="margin:0 0 6px; font-weight:600; font-size:14px;">Google Chrome</p>
+    <ol style="color:var(--muted); font-size:14px; line-height:1.7; margin:0 0 20px; padding-left:20px;">
       <li>Download the ZIP below and unzip it</li>
       <li>Open <code>chrome://extensions</code>, turn on "Developer mode" (top right)</li>
       <li>Click "Load unpacked" and select the unzipped folder</li>
@@ -86,6 +88,19 @@
       <li>On any normal webpage, click the Token Peek icon, then "Inspect this page" — or right-click any element and choose "Inspect with Token Peek"</li>
       <li>Hover to highlight an element, click it to see its styles in the panel, then click any value (or "Copy JSON") to copy it</li>
     </ol>
+    <p style="color:var(--muted); font-size:12px; margin:-12px 0 20px;">Not yet submitted to the Chrome Web Store — manual install is the only option on Chrome for now.</p>
+
+    <p style="margin:0 0 6px; font-weight:600; font-size:14px;">Microsoft Edge</p>
+    <ol style="color:var(--muted); font-size:14px; line-height:1.7; margin:0 0 14px; padding-left:20px;">
+      <li>Download the ZIP below and unzip it</li>
+      <li>Open <code>edge://extensions</code>, turn on "Developer mode" (left sidebar)</li>
+      <li>Click "Load unpacked" and select the unzipped folder</li>
+      <li>Click the extensions (puzzle-piece) icon in Edge's toolbar and pin Token Peek, so its icon is always visible</li>
+      <li>On any normal webpage, click the Token Peek icon, then "Inspect this page" — or right-click any element and choose "Inspect with Token Peek"</li>
+      <li>Hover to highlight an element, click it to see its styles in the panel, then click any value (or "Copy JSON") to copy it</li>
+    </ol>
+    <p style="color:var(--muted); font-size:12px; margin:-6px 0 20px;">Token Peek has been submitted to the Microsoft Edge Add-ons store and is awaiting Microsoft's review. Once it's approved, you'll be able to install it from the Edge Add-ons store directly instead of using Developer Mode — we'll link it here the moment that's live.</p>
+
     <a class="btn primary" href="/token-peek-extension.zip" download style="display:inline-block">Download the trial ZIP</a>
     <p style="color:var(--muted); font-size:12px; margin-top:14px;">Source is also public on <a href="https://github.com/ajitsuper4444-arch/token-peek" style="color:var(--muted);">GitHub</a> if you'd rather build it yourself or read the code first.</p>
   </div>
@@ -96,14 +111,14 @@
     <ul class="feat">
       <li>✓ Everything in the free extension (including copying the full result as JSON — that's already free, not a Pro feature)</li>
       <li>✓ One-click Tailwind config export</li>
-      <li>✓ Priority email support</li>
     </ul>
+    <p style="color:var(--muted); font-size:12px; margin:-6px 0 14px;">Support for free and Pro alike is via <a href="https://github.com/ajitsuper4444-arch/token-peek/issues/new" style="color:var(--muted);">GitHub Issues</a> — that's our one official support channel.</p>
     <p style="color:var(--muted); font-size:13px; margin:14px 0;">Pro isn't purchasable yet — we're validating demand first. If you'd actually pay for the one-click Tailwind config export, telling us matters more than a star or a "nice job":</p>
     <a class="btn secondary" href="https://github.com/ajitsuper4444-arch/token-peek/issues/new?title=I%27d%20pay%20for%20Pro&body=What%20would%20you%20use%20the%20Tailwind%20config%20export%20for%3F" style="display:inline-block">Tell us you'd pay for this</a>
   </div>
 
   <footer>
-    Token Peek is an independent developer tool, not affiliated with Google, Tailwind Labs, or any site it inspects.
+    Token Peek is an independent developer tool, not affiliated with Google, Microsoft, Tailwind Labs, or any site it inspects.
     <br /><a href="privacy.html">Privacy Policy</a> · <a href="https://github.com/ajitsuper4444-arch/token-peek">GitHub</a>
   </footer>
 </div>

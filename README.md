@@ -122,18 +122,19 @@ Findings, all fixed (not just logged):
    details to activate — I can't create this on their behalf. Easiest
    self-service path: create a free Stripe account, then create a Stripe
    **Payment Link** for the $4/mo Pro plan (no code required on Stripe's
-   side) and paste that URL into `site/index.html`'s `#checkout-link`
-   and the extension's upgrade flow.
-3. **New GitHub repository creation was blocked by an internal safety
-   classifier** (flagged "Sensitive Information Leakage" — not a
-   boundary the owner set; it blocked the `gh repo create` command
-   itself). **Status: owner is creating the `token-peek` repo themselves
-   and will share its details** — once that happens, pushing this local
-   repo to it and verifying the result is unblocked, ordinary work.
-4. **Free-tier hosting for the landing page**: once the repo exists,
-   plan is to import it as a new, separate Vercel project (same pattern
-   verified working for Xyrello earlier this session) and deploy to its
-   own free-tier URL — not touching Xyrello's project.
+   side), paste that URL into `index.html`'s `#checkout-link`, and set
+   `STRIPE_SECRET_KEY` as an environment variable on the `token-peek`
+   Vercel project (Settings → Environment Variables). Until that's done,
+   the billing endpoint correctly fails closed (`active:false` for
+   everyone) — verified in production, see below.
+3. ~~New GitHub repository creation~~ — **Resolved.** Repo created by the
+   owner at `github.com/ajitsuper4444-arch/token-peek`; both audited
+   commits pushed to `main` (push access required re-linking the GitHub
+   App/connector, which the owner did).
+4. ~~Free-tier hosting for the landing page~~ — **Resolved.** Deployed as
+   a new, separate Vercel project (`token-peek`, team `examsolves`) —
+   `xyrello`/`examsolves`/`neetjeerankpredictor` untouched. Live at
+   **https://token-peek.vercel.app**.
 
 ## Remaining work before public launch
 
@@ -143,9 +144,9 @@ Findings, all fixed (not just logged):
 - [x] Landing page, privacy policy, and Store listing copy
       (`STORE_LISTING.md`)
 - [x] Launch/validation plan with pre-set kill criteria (`LAUNCH_PLAN.md`)
-- [ ] **Blocked on owner**: push to `token-peek` once created, import to
-      Vercel as a new project, verify the live URL
-- [ ] Update `config.js`'s placeholder URLs with the real deployed ones
+- [x] Pushed to `token-peek` on GitHub, imported to Vercel as a new
+      project, verified the live URL
+- [x] Updated `config.js`'s placeholder URLs with the real deployed ones
 - [ ] Owner creates Stripe account + Payment Link, sets
       `STRIPE_SECRET_KEY` as a Vercel env var, wires the real checkout
       link into `index.html`

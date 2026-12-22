@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Real-world CSS fixture (Bootstrap 5.3.9 + Open Props 1.7.23, unmodified upstream files)</title>
+<link rel="stylesheet" href="bootstrap.min.css">
+<link rel="stylesheet" href="open-props.min.css">
+<style>
+  /* Our own thin layer on top of two REAL, unmodified, third-party CSS
+     files pulled straight from npm — not a fixture we hand-wrote. */
+  body { padding: var(--size-6); font-family: var(--font-sans); }
+  .op-card {
+    background: var(--gray-1);
+    border-radius: var(--radius-3);
+    box-shadow: var(--shadow-3);
+    padding: var(--size-5);
+    margin-bottom: var(--size-5);
+    border: var(--border-size-2) solid var(--blue-6);
+  }
+</style>
+</head>
+<body>
+  <h1 class="display-4 text-primary">Real CSS fixture</h1>
+  <p class="lead">Bootstrap's own <code>.btn</code>, <code>.card</code>, <code>.text-primary</code> classes below resolve through Bootstrap's real <code>--bs-*</code> custom properties. The card further down resolves through Open Props' real <code>--gray-1</code>, <code>--radius-3</code>, <code>--shadow-3</code> tokens.</p>
+
+  <button type="button" class="btn btn-primary btn-lg">Bootstrap primary button</button>
+  <button type="button" class="btn btn-outline-danger btn-lg">Bootstrap outline danger</button>
+
+  <div class="card" style="width: 20rem; margin-top: 2rem;">
+    <div class="card-body">
+      <h5 class="card-title">Bootstrap card</h5>
+      <p class="card-text">Styled entirely by Bootstrap's real compiled CSS, unmodified.</p>
+    </div>
+  </div>
+
+  <div class="op-card">
+    <h2>Open Props card</h2>
+    <p>Background, border, radius and shadow here all come from real Open Props custom properties (--gray-1, --blue-6, --radius-3, --shadow-3, --size-5, --border-size-2).</p>
+  </div>
+
+  <p class="lead" style="margin-top: var(--size-6);">The box below is a same-origin <code>&lt;iframe&gt;</code> with its own, separate stylesheet and its own custom properties — not the top page's.</p>
+  <iframe src="widget.html" id="widget-frame" title="Embedded widget demo" style="width: 360px; height: 100px; border: none;"></iframe>
+</body>
+</html>

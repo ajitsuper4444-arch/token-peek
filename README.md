@@ -492,6 +492,25 @@ demonstration and publish it on the landing page"):
   recording (same path, so the existing Dev.to link and landing-page
   embed need no further edits).
 
+### 2026-12-22, same day — practical feedback mechanism
+
+Per the owner's instruction to "prepare a practical user-feedback
+mechanism":
+
+- The landing page already linked to GitHub issues for feedback and
+  Pro interest, but the popup — the thing someone actually has open
+  right after using the extension — had no feedback link at all. Added
+  a small, unobtrusive "Found a bug, or have feedback? →" link at the
+  bottom of the popup, pointing to the same GitHub issues channel
+  already in use (no new account, no new service).
+- Added three lightweight GitHub issue templates
+  (`.github/ISSUE_TEMPLATE/`) — bug report, feature request, and "I'd
+  pay for..." — so incoming feedback arrives structured instead of as
+  free text, making it faster to monitor and triage per the next
+  instruction ("fix only meaningful user-facing defects").
+- Regenerated `docs/screenshots/popup-ui.png` to reflect the change.
+- Full test suite re-run clean (37/37) after the popup edit.
+
 ## Remaining work before public launch
 
 - [x] Security/code-quality audit (see section above)

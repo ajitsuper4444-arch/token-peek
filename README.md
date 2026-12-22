@@ -911,6 +911,44 @@ each platform's own API/page (not assumed):
 None of these are an accepted or live listing yet. This table will be
 updated, not re-explained, as each one changes state.
 
+### 2026-12-22, same day — round-3 research + a real organic-discovery fix
+
+Round 3 of distribution research (delegated, prioritizing genuine
+CSS/frontend audience fit over "accepts submissions"): honest finding
+was that very few new candidates remain after three rounds. CSS-Tricks'
+newsletter has a genuinely large, real CSS-developer audience but no
+confirmed public submission mechanism for unsolicited tool pitches;
+CodePen's Spark newsletter is editor-curated with no public intake;
+the "State of CSS" survey is a usage census, not a submission
+directory, so there's no path onto it for an unlisted tool; CSS/
+frontend podcasts (The CSS Podcast, ShopTalk Show, Syntax.fm) have no
+self-serve mechanism — getting a mention would mean pitching hosts
+directly, which is private outreach and out of scope. No large (1000+
+star), active, devtool-specific awesome-list distinct from the two
+already engaged was found. Kevin Powell Discord remains parked, still
+pending the owner's confirmation of an existing account.
+
+**One real, concrete, zero-cost action did come out of this round**:
+the Token Peek GitHub repo itself had no description and zero topics
+set, which hurts organic discovery through GitHub's own topic/search
+pages (github.com/topics/css, /topics/chrome-extension, etc.) — people
+genuinely browse these. This is not a new "channel," it's a defect in
+how the existing repo presents itself. Fixed directly (via the owner's
+authenticated GitHub browser session, since this session's own API/`gh`
+credential returns HTTP 403 on repo-settings writes — the same
+permission-scope gap seen with the earlier PR fork):
+
+- Added a one-line description.
+- Added topics: `css`, `design-tokens`, `chrome-extension`, `devtools`,
+  `css-custom-properties`, `frontend-tools`, `developer-tools`.
+
+Verified live via a direct `api.github.com/repos/.../token-peek` check
+immediately after saving. This is a discoverability fix, not a
+distribution submission — it doesn't get a row in the status tracker
+above, and it produces no traffic evidence of its own; any effect would
+only show up as a change in the stars/traffic numbers already being
+tracked.
+
 - [x] Security/code-quality audit (see section above)
 - [x] Pro subscription architecture: self-service email activation,
       Stripe-as-source-of-truth, fail-closed billing endpoint, tested

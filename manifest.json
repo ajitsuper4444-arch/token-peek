@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Token Peek — CSS & Design Token Extractor",
   "short_name": "Token Peek",
-  "version": "0.1.0",
-  "description": "Hover any element to see its computed styles and CSS custom properties. Export what you find as a Tailwind config or a design-tokens JSON file.",
+  "version": "1.0.0",
+  "description": "Hover any element to see its computed CSS styles and resolved custom properties. Copy any value or the whole result as JSON.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",

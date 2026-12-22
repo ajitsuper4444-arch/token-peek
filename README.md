@@ -882,6 +882,35 @@ already being tracked (GitHub stars/issues/forks on the Token Peek repo
 itself, Dev.to reads/reactions, Console.dev and GitHub Support ticket
 replies).
 
+### 2026-12-22, same day — distribution-submission tracker (status terms defined once, used consistently below)
+
+Per the owner's instruction to track each submission's actual outcome
+precisely and never describe a submission as an accepted listing.
+Status terms used in this log from here on:
+
+- **Submitted** — sent/opened, no response yet.
+- **Pending** — a human/maintainer has acknowledged receipt but not yet
+  decided (e.g. an auto-reply saying it'll be reviewed).
+- **Accepted / Merged** — the maintainer has actually approved, merged,
+  or published it. Only this status means the listing is live.
+- **Rejected / Closed** — maintainer declined or closed without merging.
+
+Current status of every open distribution action, checked directly via
+each platform's own API/page (not assumed):
+
+| Action | Status | Evidence |
+|---|---|---|
+| PR #168 (gendotnew/chrome-extensions) | **Submitted** — open, 0 comments, not merged | `api.github.com/repos/gendotnew/chrome-extensions/pulls/168` |
+| Issue #307 (awesome-css-group/awesome-css) | **Submitted** — open, 0 comments | `api.github.com/repos/awesome-css-group/awesome-css/issues/307` |
+| Console.dev submission | **Pending** — auto-acknowledged, no human decision | Gmail, see earlier entry |
+| GitHub Support ticket #5190546 | **Pending** — automated receipt only | Gmail, see earlier entry |
+| TOOOLS.design | **Submitted** — not visible in the live directory | Direct site check |
+| CSS Weekly | **Not submitted** — drafted only, blocked on this session's end, awaiting the owner's own action | See prior entry |
+| Mr. Free Tools | **Not submitted** — owner solving a CAPTCHA themselves, outcome unknown | See prior entry |
+
+None of these are an accepted or live listing yet. This table will be
+updated, not re-explained, as each one changes state.
+
 - [x] Security/code-quality audit (see section above)
 - [x] Pro subscription architecture: self-service email activation,
       Stripe-as-source-of-truth, fail-closed billing endpoint, tested

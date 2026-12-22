@@ -223,7 +223,23 @@ Findings, all fixed (not just logged):
    one would be a fake identity, which is explicitly out of bounds.
    Content for a Hashnode cross-post can be drafted whenever the owner
    creates the account (the Dev.to post's body is a ready starting
-   point), the same way the Dev.to post itself was handled.
+   point), the same way the Dev.to post itself was handled. The owner
+   attempted this themselves on 2026-12-22 and the Email field would not
+   accept input in their browser — unresolved, likely needs a different
+   browser/incognito window or a check for an extension blocking the
+   field.
+6. **Reddit** is blocked at the browser-automation tool level this
+   session ("Claude cannot access this site. Don't retry it or try this
+   site another way.") — not a login issue, a hard tool restriction. Not
+   retried, per that instruction.
+7. **Opening a PR against a third-party GitHub repo** (tried: adding one
+   line to `learn-anything/chrome-extensions`, a 459-star curated list
+   whose contribution rules don't require a Chrome Web Store listing)
+   is blocked at the infrastructure level: `gh repo fork` on any repo
+   outside this project's own two returns `HTTP 403: Write access to
+   this GitHub API path is not permitted through this proxy`. This
+   session's GitHub access only writes to this project's own repos, not
+   forks of other people's. Not routed around.
 6. **Git tag push (`v1.0.0-beta`) returns HTTP 403** — this session's
    GitHub App permissions allow pushing branches but reject pushing
    tags. Not routed around; the same commit is marked instead via the

@@ -11,16 +11,26 @@
   }
 
   const COMMON_PROPS = [
-    "color", "background-color", "font-family", "font-size", "font-weight",
-    "line-height", "letter-spacing", "padding", "margin", "border-radius",
-    "border", "box-shadow", "display", "gap"
+    "color", "background-color", "background-image", "font-family", "font-size",
+    "font-weight", "font-style", "line-height", "letter-spacing", "text-align",
+    "text-decoration-line", "text-transform", "white-space", "padding", "margin",
+    "border-radius", "border", "border-width", "border-style", "border-color",
+    "outline", "box-shadow", "display", "position", "top", "right", "bottom",
+    "left", "z-index", "width", "height", "min-width", "max-width", "min-height",
+    "max-height", "gap", "flex-direction", "flex-wrap", "justify-content",
+    "align-items", "grid-template-columns", "grid-template-rows", "overflow",
+    "cursor", "opacity", "transform", "transition", "object-fit", "aspect-ratio",
+    "vertical-align", "list-style-type", "filter", "backdrop-filter"
   ];
 
   // Collect every custom property (--foo) declared in any same-origin
-  // stylesheet on the page, once, up front.
-  function collectCustomPropertyNames() {
+  // stylesheet of the given document. Cached per-document so a same-origin
+  // iframe's own stylesheets are scanned separately from the top page's.
+  const customPropNamesByDoc = new WeakMap();
+  function collectCustomPropertyNames(doc) {
+    if (customPropNamesByDoc.has(doc)) return customPropNamesByDoc.get(doc);
     const names = new Set();
-    for (const sheet of Array.from(document.styleSheets)) {
+    for (const sheet of Array.from(doc.styleSheets)) {
       let rules;
       try {
         rules = sheet.cssRules;
@@ -37,13 +47,36 @@
         }
       }
     }
-    return Array.from(names);
+    const list = Array.from(names);
+    customPropNamesByDoc.set(doc, list);
+    return list;
   }
 
-  const customPropNames = collectCustomPropertyNames();
+  // Recursively find every iframe document Token Peek can actually reach.
+  // A cross-origin iframe throws on .contentDocument access (or returns an
+  // inaccessible document) — caught and skipped silently. Chrome's own
+  // sandboxing is what enforces this, not anything Token Peek does, so
+  // cross-origin iframes stay unsupported by design rather than by bug.
+  function findAccessibleFrameDocuments(root) {
+    const found = [];
+    for (const frame of Array.from(root.querySelectorAll("iframe"))) {
+      let doc;
+      try {
+        doc = frame.contentDocument;
+      } catch (e) {
+        continue;
+      }
+      if (!doc) continue;
+      found.push(doc);
+      found.push(...findAccessibleFrameDocuments(doc));
+    }
+    return found;
+  }
 
   function inspect(el) {
-    const cs = getComputedStyle(el);
+    const view = el.ownerDocument.defaultView || window;
+    const cs = view.getComputedStyle(el);
+    const customPropNames = collectCustomPropertyNames(el.ownerDocument);
     const data = {};
     for (const p of COMMON_PROPS) {
       const v = cs.getPropertyValue(p);
@@ -86,6 +119,20 @@
 
   let lastResult = null;
   let hovered = null;
+
+  // Same-origin iframes get their own hover/click listeners (events never
+  // cross a document boundary on their own), plus a locally-injected copy
+  // of the hover-outline style, since insertCSS from the background page
+  // only reaches the top frame. Cross-origin iframes are left untouched —
+  // Chrome's own sandboxing makes them unreachable here, not a bug.
+  const HOVER_STYLE = ".tp-hover-outline{outline:2px solid #6366f1 !important;outline-offset:-1px !important;cursor:crosshair !important;}";
+  function ensureHoverStyle(doc) {
+    if (doc.getElementById("tp-hover-style")) return;
+    const style = doc.createElement("style");
+    style.id = "tp-hover-style";
+    style.textContent = HOVER_STYLE;
+    (doc.head || doc.documentElement).appendChild(style);
+  }
 
   function onMouseOver(e) {
     if (panel.contains(e.target)) return;
@@ -169,12 +216,31 @@
     }
   });
 
-  document.addEventListener("mouseover", onMouseOver, true);
-  document.addEventListener("click", onClick, true);
+  // Attach to the top document plus every same-origin iframe document we
+  // can reach, recursively. A page's iframes can change after load (lazy
+  // ads, dynamically-added embeds), so this is re-run on an interval while
+  // active rather than only once at injection time.
+  const attachedDocs = new Set();
+  function attach(doc) {
+    if (attachedDocs.has(doc)) return;
+    attachedDocs.add(doc);
+    doc.addEventListener("mouseover", onMouseOver, true);
+    doc.addEventListener("click", onClick, true);
+    if (doc !== document) ensureHoverStyle(doc);
+  }
+  function rescanFrames() {
+    attach(document);
+    for (const doc of findAccessibleFrameDocuments(document)) attach(doc);
+  }
+  rescanFrames();
+  const frameRescanTimer = setInterval(rescanFrames, 2000);
 
   function teardown() {
-    document.removeEventListener("mouseover", onMouseOver, true);
-    document.removeEventListener("click", onClick, true);
+    clearInterval(frameRescanTimer);
+    for (const doc of attachedDocs) {
+      doc.removeEventListener("mouseover", onMouseOver, true);
+      doc.removeEventListener("click", onClick, true);
+    }
     if (hovered) hovered.classList.remove("tp-hover-outline");
     panel.remove();
     window.__tokenPeekActive = null;

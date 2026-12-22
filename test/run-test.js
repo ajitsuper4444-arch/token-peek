@@ -13,28 +13,25 @@ const puppeteer = require("puppeteer");
   const testPageUrl = "file://" + path.join(__dirname, "test-page.html");
   await page.goto(testPageUrl);
 
-  // Extract the two functions from inspector.js by source, so the test
+  // Extract the real pieces from inspector.js by source, so the test
   // exercises the real shipped code, not a re-implementation.
   const src = fs.readFileSync(path.join(__dirname, "../content/inspector.js"), "utf8");
-  const collectFn = src.match(/function collectCustomPropertyNames\(\) \{[\s\S]*?\n  \}/)[0];
+  const commonPropsSrc = src.match(/const COMMON_PROPS = \[[\s\S]*?\n  \];/)[0];
+  const weakMapSrc = src.match(/const customPropNamesByDoc = new WeakMap\(\);/)[0];
+  const collectFn = src.match(/function collectCustomPropertyNames\(doc\) \{[\s\S]*?\n  \}/)[0];
   const inspectFn = src.match(/function inspect\(el\) \{[\s\S]*?\n  \}/)[0];
 
-  const result = await page.evaluate(
-    (collectFnSrc, inspectFnSrc) => {
-      eval(collectFnSrc);
-      eval(inspectFnSrc);
-      const COMMON_PROPS = [
-        "color", "background-color", "font-family", "font-size", "font-weight",
-        "line-height", "letter-spacing", "padding", "margin", "border-radius",
-        "border", "box-shadow", "display", "gap"
-      ];
-      const customPropNames = collectCustomPropertyNames();
-      const el = document.getElementById("target");
-      return inspect(el);
-    },
-    collectFn,
-    inspectFn
-  );
+  // One combined eval, not four separate calls: ES6 const/let bindings made
+  // by a direct eval are scoped to that eval call itself, so a WeakMap
+  // declared in one eval wouldn't be visible to a function defined in the
+  // next. Concatenating keeps everything in one shared scope.
+  const combinedSrc = [commonPropsSrc, weakMapSrc, collectFn, inspectFn].join("\n");
+
+  const result = await page.evaluate((src) => {
+    eval(src);
+    const el = document.getElementById("target");
+    return inspect(el);
+  }, combinedSrc);
 
   await browser.close();
 

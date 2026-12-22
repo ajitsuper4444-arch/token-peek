@@ -97,13 +97,18 @@ Findings, all fixed (not just logged):
   for that one tab. Nothing runs on page load, ever.
 
 **Known limitations (scope decisions, not bugs):**
-- Does not inspect inside `<iframe>` content or open Shadow DOM
-  subtrees — `all_frames`/shadow-piercing support would add real
-  permission/complexity cost for a first version; worth adding only if
-  real users ask for it post-launch.
-- Only the properties listed in `COMMON_PROPS` are shown for computed
-  styles (a deliberate top-20-ish shortlist, not an exhaustive CSSOM
-  dump) — keeps the panel readable; a "show all" toggle is a reasonable
+- Inspects same-origin `<iframe>` content automatically (hover/click
+  listeners and custom-property scanning are attached recursively to
+  every reachable same-origin frame, re-scanned every 2s for frames
+  added after load). Cross-origin iframes remain out of reach — that's
+  Chrome's own sandboxing with the extension's minimal `activeTab`
+  permission scope, not a bug, and it's a deliberate trade-off against
+  requesting `<all_urls>` host permissions just to reach them. Open
+  Shadow DOM subtrees are also not pierced yet.
+- `COMMON_PROPS` now covers ~50 commonly-needed computed-style
+  properties (layout, flex/grid, typography, visual effects) rather
+  than the original top-14 shortlist, but it's still a curated list,
+  not an exhaustive CSSOM dump — a "show all" toggle is a reasonable
   v2 feature if requested.
 - The Pro email-activation flow trusts Stripe as the sole source of
   truth and does no email verification of its own (no magic link) —

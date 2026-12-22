@@ -81,5 +81,9 @@ via `chrome.storage.local` for this screenshot only; it never touched
 billing, Stripe, or any real account.
 
 ## Support email
-Needs a real address before submission — the placeholder in
-`privacy.html` (`support@tokenpeek.example`) must be replaced.
+Needs a real address before submission. `privacy.html` currently points
+to the GitHub issues page instead of a placeholder email (the owner
+asked that no fake address be published as if valid) — once a real
+support address exists, replace that GitHub-issues line in
+`privacy.html`'s Contact section with it, and the Chrome Web Store
+listing's own support-email field.

@@ -587,6 +587,29 @@ alternatives), Uneed.best (account/profile required), Sidebar.io
 (couldn't confirm it's still actively running), Frontend Focus
 newsletter (no public free-submission process found).
 
+### 2026-12-22, same day — contact-email fix, Console.dev draft prepared
+
+Per the owner's explicit instruction not to publish `support@tokenpeek.example`
+or any invented address as if it were valid, and to prepare the
+Console.dev submission for their approval rather than send it blind:
+
+- **`privacy.html`**: removed the fake placeholder email entirely. It
+  now points to GitHub issues (a real, working, already-monitored
+  channel) and states plainly that a dedicated support email is being
+  set up and will replace this once it exists. `STORE_LISTING.md`
+  updated to match.
+- **Console.dev submission drafted, not sent**: full subject line, body
+  (product intro, the problem it solves, landing page / GitHub / demo
+  links), saved to `outreach/console-dev-submission.md`. Held pending
+  the owner's real contact email and explicit go-ahead to send.
+- **Other distribution candidates from the prior research pass**
+  (Peerlist, the two GitHub awesome-lists, Web Tools Weekly, Reactiflux)
+  all require either an account or the owner's own GitHub/social
+  identity to act on — none of them are blocked on the missing email,
+  so there was nothing further to execute there beyond what's already
+  documented in the previous entry.
+- Full test suite re-run clean (37/37) after the `privacy.html` edit.
+
 ## Remaining work before public launch
 
 - [x] Security/code-quality audit (see section above)
@@ -607,7 +630,10 @@ newsletter (no public free-submission process found).
       `api/verify-license.js` to the chosen provider's API
 - [ ] Owner creates Chrome Web Store developer account ($5) and submits
       the listing using `STORE_LISTING.md`
-- [ ] Replace the placeholder support email in `privacy.html`
+- [ ] Add a real support email once the owner has one — `privacy.html`
+      currently points to GitHub issues instead of a placeholder address
+      (no fake email is published as if valid, per the owner's explicit
+      instruction); swap that line for the real address when it exists
 - [ ] Capture the four screenshots listed in `STORE_LISTING.md`
 - [ ] Execute `LAUNCH_PLAN.md` once live; revisit at its 60-day
       decision point — that matters more than any research finding above

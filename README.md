@@ -721,7 +721,42 @@ Repositories support page — a better fit than the generic contact form
 
 No reply/resolution yet — this stays open until GitHub confirms.
 
-## Remaining work before public launch
+### 2026-12-22, same day — conversion-path review: fixed a real free/Pro accuracy bug
+
+Per the owner's "active user acquisition" instruction, reviewed the
+landing page and public copy for genuine conversion friction (value
+prop clarity, install friction, demo accuracy, limitations
+transparency, feedback path) — not a redesign, small evidence-based
+fixes only.
+
+Found one substantive issue, not just wording: the landing page's
+pricing card, the hero H1/meta description, the README, and
+`STORE_LISTING.md` all described "Tailwind/JSON export" as a single
+Pro-gated ($4/mo) feature. Checked the actual extension code
+(`content/inspector.js`): `tp-copy-json` (Copy JSON) has **no** Pro
+gating at all — it's free and already works. Only `tp-copy-tw` ("Export
+Tailwind (Pro)") is Pro-gated. So the public copy was telling visitors
+they'd need to pay for something already free, which is both inaccurate
+and corrosive to trust the moment someone compares the pricing card to
+what the free extension actually does.
+
+Fixed, wording-only, no feature changes:
+- Landing page: pricing card no longer lists "Design-tokens JSON
+  export" as a separate Pro feature; H1 changed from "Export it in one
+  click" to "Copy it in one click" (copying is the real, free,
+  one-click action); lead paragraph and meta description rewritten to
+  match; demo-video caption updated (it still described the pre-rerecord
+  video's removed Tailwind-export scene).
+- `README.md` intro and limitations note: same correction.
+- `STORE_LISTING.md`: summary and Pro feature list corrected.
+- The live Dev.to article: same "Tailwind/JSON export" phrase fixed in
+  two places via the DEV editor, re-saved, confirmed live.
+
+Everything else reviewed (value prop, install steps, limitations
+honesty, feedback links) was already accurate — no other changes made.
+Tests: 37/37 pass. Committed (`812a9b2`), pushed, confirmed live via a
+direct JS check of the deployed page's H1, meta description, and
+pricing-card text.
 
 - [x] Security/code-quality audit (see section above)
 - [x] Pro subscription architecture: self-service email activation,

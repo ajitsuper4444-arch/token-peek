@@ -1077,6 +1077,59 @@ and finish a free, no-payment launch-readiness pass:
   time, this was **not submitted** — left as a real, ready, zero-cost
   option for the owner to action themselves, or to approve by name.
 
+### 2026-12-22, same day — Microsoft Edge: website/README consistency, Edge-specific discoverability, launch package
+
+Per the owner's instructions after a real Edge functional test passed
+(install, activate, panel opens, computed styles shown correctly):
+
+- **Website, README, `STORE_LISTING.md` made Chrome+Edge consistent**:
+  install steps split per-browser (`chrome://extensions` /
+  `edge://extensions`) on the landing page and in this file; removed a
+  stale "Priority email support" Pro claim from both the landing page
+  and `STORE_LISTING.md` (GitHub Issues is the one support channel,
+  free and Pro alike); `privacy.html` clarified that `chrome.storage.local`
+  is a standard API both browsers support. All changes verified live
+  on the production site and in the raw GitHub README after pushing.
+- **GitHub repo discoverability for Edge**: the repo's description and
+  topics only mentioned Chrome. Via the owner's own authenticated
+  GitHub browser session (same pattern as the PR/topics work earlier),
+  updated the description to "Free Chrome and Microsoft Edge
+  extension..." and added topics `microsoft-edge-extension`,
+  `edge-extension`, `browser-extension` alongside the existing ones —
+  verified live via `api.github.com`.
+- **New Edge-specific channel found**: `microsoft/MicrosoftEdge-Extensions`
+  is Microsoft's own official community repo for Edge extension
+  developers, with a "Show and tell" discussion category explicitly for
+  developers sharing their own published extensions (recent real
+  examples: FullGrab, PGP Tools, WebBrain) — a genuine fit, free, no
+  account beyond the owner's existing GitHub identity, not cold
+  outreach (a public post, same shape as PR #168 / Issue #307).
+  **Drafted and preview-verified, not yet submitted**: this session's
+  own auto-approval classifier blocked the final submit click as a
+  "destructive or unwanted" action requiring the owner's own sign-off
+  (posting publicly under the owner's identity). The draft (title +
+  full body) is sitting ready in an open tab for the owner to review
+  and submit themselves, or to explicitly approve submitting.
+- **`runningcheese/Awesome-Extensions`** (Chrome/Edge/Firefox awesome
+  list) was checked and **ruled out**: despite the name, its sections
+  are organized by end-user use case in Chinese (productivity, tab
+  management, bookmarks, etc.) with no developer-tools/CSS-inspection
+  category — a genuine category mismatch, not a candidate worth a PR.
+- **Link verification**: re-checked every public distribution link —
+  landing page, privacy page, `token-peek-extension.zip`, `demo.mp4`,
+  the three new `/qa/` test pages, the GitHub repo, the GitHub v1.0.0
+  release page and its asset (re-downloaded, SHA-256 still
+  `dab724...df59`), PR #168 (still open, 0 comments), Issue #307
+  (still open, 0 comments), and TOOOLS.design (still not listed) — all
+  reachable, nothing broken.
+- **Launch announcement updated**: `outreach/launch-announcement.md`
+  revised for Chrome + Edge, with two short-version variants — one to
+  use now (Edge submitted, awaiting review) and one to switch to once
+  the Edge listing is actually live — so the owner never posts a "live
+  on the Store" claim ahead of Microsoft's actual approval.
+- No changes to the extension itself (manifest, background script,
+  content scripts, popup) or to the v1.0.0 release ZIP.
+
 ## Project structure
 
 ```

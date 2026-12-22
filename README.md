@@ -650,6 +650,58 @@ immediately:
   public-facing, and is not to be used for any future business
   communication without their explicit approval each time.
 
+### 2026-12-22, same day — git history rewritten to remove the email, per owner's explicit authorization
+
+The owner authorized rewriting git history to remove the personal email
+from commit `dc0ae6d` (the one that briefly published it). Steps taken,
+in order:
+
+1. **Backed up the repository** before any rewrite: a full `git bundle`
+   (all refs/history, verified with `git bundle verify`) and a complete
+   filesystem copy, both kept outside the repo.
+2. **Rewrote history** with `git-filter-repo`: first a `--replace-text`
+   pass to scrub the email from all file contents across every commit,
+   then a `--message-callback` pass to scrub it from commit messages
+   too (the first pass alone missed one occurrence inside a commit
+   message — caught and fixed before pushing anything).
+3. **Verified locally** before pushing: `git log --all -p` across every
+   reachable ref returned zero matches for the raw email address.
+4. **Force-pushed** the cleaned history to `main` and to the
+   `v1-baseline-marker` branch (filter-repo gives every commit a new
+   hash, even ones that didn't contain the email, which is its normal,
+   expected behavior — this is not a sign something unrelated broke).
+5. **Verified on GitHub itself**, not just locally: cloned the repo
+   fresh from GitHub afterward — zero matches across all history in
+   that fresh clone. Confirmed `demo.mp4` and
+   `token-peek-extension.zip` are byte-identical before and after the
+   rewrite (checked by hash against the pre-rewrite backup), so nothing
+   in the shipped product changed.
+6. **Confirmed the production site and downloadable extension still
+   work**: `privacy.html` live with no personal email and GitHub Issues
+   as the contact method, `demo.mp4` and the extension ZIP both
+   serving with their expected byte sizes. Full test suite re-run clean
+   (37/37).
+
+**One real limitation found and disclosed, not glossed over**: the
+*old* commit object (`dc0ae6d`) is no longer reachable from any branch
+or tag, but it is **not yet fully purged from GitHub's servers** — it
+was still directly fetchable by its exact SHA via both the GitHub API
+and `raw.githubusercontent.com` at verification time (confirmed by
+querying it directly), with the email still visible in that one
+specific, now-orphaned object. This is GitHub's own documented,
+expected behavior after a history rewrite: a now-unreachable commit can
+remain on GitHub's servers until it's garbage-collected, and GitHub's
+own guidance for this exact situation is to contact GitHub Support to
+request they purge cached views and force garbage-collection of the
+dangling commit (https://support.github.com/contact) — something only
+the repo owner can request, since GitHub verifies account ownership for
+this. **The owner should file that request if they want the old commit
+fully gone from GitHub's side**, not just unreachable through normal
+browsing/cloning. (Also worth noting for completeness: anyone who may
+have cloned or forked the repo between the original exposure and this
+fix would still have the old data in their own copy — nothing on our
+side can reach into someone else's clone.)
+
 ## Remaining work before public launch
 
 - [x] Security/code-quality audit (see section above)

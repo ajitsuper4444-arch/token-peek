@@ -791,6 +791,41 @@ automated acknowledgment, not a human decision or user action. This
 snapshot is a real, if discouraging, data point — it is being reported
 as-is rather than rounded up or read optimistically.
 
+### 2026-12-22, same day — new distribution-channel research + attempted submission
+
+Delegated a research pass (not execution) to find new, legitimate,
+free, no-account distribution channels not already tried or ruled out.
+Findings:
+
+- **Viable, found**: [CSS Weekly](https://css-weekly.com/contact) — a
+  long-running (since 2012), real CSS-developer-audience newsletter
+  with a free contact-form submission mechanism, no account needed.
+  Good topical fit.
+- **Viable but low-confidence**: Mr. Free Tools
+  (mrfreetools.com/description) — free, no-account submission form, but
+  general "free tools" audience (not CSS-specific) and some signs of a
+  stale/low-traffic site.
+- **Ruled out (all require a new account/login, so out of scope)**:
+  Codrops Discover, DevHunt.org, Resource.fyi, Changelog News.
+- **Ruled out (no real submission mechanism or poor fit)**: CSSify.co,
+  Speckyboy's roundup, FreeFrontend.com, Turbo0.
+
+**Attempted CSS Weekly submission, did not complete it.** While filling
+the form, an internal safety check (this environment's own
+"sensitive-information" classifier, unrelated to the website) blocked
+submitting the owner's personal Gmail address into the public form —
+twice, even after the owner said to use their best judgment and even
+using only a first name already public on the Dev.to byline. Rather
+than find a workaround, the attempt was stopped and reported to the
+owner as-is: nothing was submitted to CSS Weekly. The form is ready at
+the URL above with a drafted pitch, for the owner to submit directly if
+they want this channel pursued.
+
+Separately, a Cloudflare human-verification check appeared on the Mr.
+Free Tools page; the owner chose to solve it themselves in their own
+Chrome rather than have it attempted here, and its outcome is unknown
+at the time of this entry.
+
 - [x] Security/code-quality audit (see section above)
 - [x] Pro subscription architecture: self-service email activation,
       Stripe-as-source-of-truth, fail-closed billing endpoint, tested

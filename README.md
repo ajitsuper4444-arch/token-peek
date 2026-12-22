@@ -980,9 +980,66 @@ tracked.
       currently points to GitHub issues instead of a placeholder address
       (no fake email is published as if valid, per the owner's explicit
       instruction); swap that line for the real address when it exists
-- [ ] Capture the four screenshots listed in `STORE_LISTING.md`
+- [x] Capture the four screenshots listed in `STORE_LISTING.md` — done at
+      the Store's actual required size (1280×800), see the
+      "free launch readiness" entry below
 - [ ] Execute `LAUNCH_PLAN.md` once live; revisit at its 60-day
       decision point — that matters more than any research finding above
+
+### 2026-12-22, same day — free launch-readiness phase
+
+Per the owner's explicit instruction to stop development/research cycles
+and finish a free, no-payment launch-readiness pass:
+
+- **Screenshots**: recaptured all four Store screenshots at 1280×800
+  (the Chrome Web Store's actual documented requirement — the previous
+  set was 800×600/1000×700/380×420 and didn't meet it). New script,
+  `test/capture-store-screenshots.js`, committed so they can't silently
+  drift from the shipped UI. Dropped the Tailwind-export/Pro screenshot
+  from the submission set — Pro isn't purchasable, and showing it risked
+  implying otherwise; replaced it with a same-origin-iframe shot (a real,
+  differentiated capability not shown anywhere else).
+- **Store listing package**: `STORE_LISTING.md` rewritten as a complete,
+  ready-to-copy package, including the Store's actual required Privacy
+  practices fields (single purpose statement, per-permission
+  justification, remote-code declaration, data-usage disclosure and
+  certification checkboxes) — not just descriptive prose.
+- **Link/accuracy review**: re-checked every link on the live landing
+  page and the prefilled "I'd pay for this" GitHub issue link (title and
+  body both prefill correctly) — nothing broken, nothing inaccurate
+  found beyond what the completion pass already fixed.
+- **Launch announcement drafted**: `outreach/launch-announcement.md` —
+  a short and a long version, both honest about "early preview, not on
+  the Chrome Web Store yet," ready for the owner to post themselves
+  (posting needs the owner's own account on whichever platform they
+  choose).
+- **V1.0.0 GitHub Release published** as a formal backup/release record:
+  https://github.com/ajitsuper4444-arch/token-peek/releases/tag/v1.0.0
+  — tag `v1.0.0` (git tag push via this session's own API token still
+  returns `HTTP 403`, same scope restriction as before; done instead via
+  the owner's browser session, the same working pattern used throughout
+  this project), with `token-peek-extension.zip` attached. GitHub's own
+  computed SHA-256 for the attached file
+  (`dab724959ec4bc9498c5ed766329278068ce3757875e093e188da1228206df59`)
+  matches exactly the hash already verified against both the local
+  rebuilt zip and the live production download — all three are
+  byte-identical.
+- **Distribution channels, light pass (kept small, per instruction)**:
+  checked a handful of candidates named in current (December 2026)
+  third-party roundups of Chrome extension directories. Every
+  general-purpose one found (ProductCool, SaaSHub, AlternativeTo,
+  Product Hunt, BetaList, Indie Hackers, Peerlist, TinyLaunch, and
+  similar) requires creating an account — out of scope, not attempted.
+  ChromeBoard only indexes extensions already live on the Chrome Web
+  Store (Token Peek isn't yet) — not applicable. One genuinely
+  account-free, plain-form directory was found, Launching Next
+  (launchingnext.com) — free submission, no account, but its form asks
+  for a notification email address (not published, but still a new
+  use of contact information this project wasn't pre-authorized for).
+  Per the owner's standing rule that their personal email is never used
+  for new business communication without fresh, explicit approval each
+  time, this was **not submitted** — left as a real, ready, zero-cost
+  option for the owner to action themselves, or to approve by name.
 
 ## Project structure
 

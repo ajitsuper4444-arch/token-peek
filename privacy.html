@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy — Token Peek</title>
+<style>
+  body { max-width:640px; margin:0 auto; padding:48px 20px 80px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#0f1115; color:#e6e8ec; line-height:1.6; }
+  h1 { font-size:24px; } h2 { font-size:17px; margin-top:32px; }
+  a { color:#818cf8; }
+</style>
+</head>
+<body>
+  <h1>Token Peek — Privacy Policy</h1>
+  <p>Last updated: 22 December 2026.</p>
+
+  <h2>What the extension does</h2>
+  <p>Token Peek runs only when you click its toolbar icon or its right-click menu item on a specific page. It reads the computed CSS styles and CSS custom properties of the element you click, and displays them in a panel on that page. It does not run automatically, and it does not run in the background on pages you haven't asked it to inspect.</p>
+
+  <h2>What data we collect</h2>
+  <p>Token Peek does not send any page content, styles, or browsing data to any server — all inspection happens locally in your browser. The one exception: if you activate Pro, the email address you type into the popup is sent to our verification endpoint, which asks Stripe whether that email has an active Pro subscription, and nothing else. We don't store that email ourselves beyond passing it through to Stripe for that one check; the result (active or not, and when we last checked) is cached in your browser's local extension storage (<code>chrome.storage.local</code>) so we don't need to re-check on every use.</p>
+
+  <h2>Payments</h2>
+  <p>If you upgrade to Token Peek Pro, payment is processed entirely by Stripe via a Stripe Payment Link. We never receive or store your card details — Stripe's own privacy policy governs that data: <a href="https://stripe.com/privacy">stripe.com/privacy</a>. Pro entitlement is checked by asking Stripe's API directly whether the email you provide has an active subscription; there is no separate password or account system.</p>
+
+  <h2>Permissions this extension requests, and why</h2>
+  <ul>
+    <li><strong>activeTab</strong> — lets the extension read the page you're currently on, only after you click the icon or menu item.</li>
+    <li><strong>scripting</strong> — lets the extension inject its inspector panel into that page on demand.</li>
+    <li><strong>storage</strong> — stores your Pro activation status locally, if you have Pro.</li>
+    <li><strong>contextMenus</strong> — adds the "Inspect with Token Peek" right-click menu item.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: <a href="mailto:support@tokenpeek.example">support@tokenpeek.example</a> (placeholder — replace with a real support address before publishing).</p>
+</body>
+</html>

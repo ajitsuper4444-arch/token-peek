@@ -1,0 +1,10 @@
+{
+  "name": "token-peek",
+  "version": "0.1.0",
+  "description": "CSS & design-token extractor Chrome extension, plus its landing page and Pro-entitlement API.",
+  "private": true,
+  "scripts": {
+    "test": "node test/run-test.js && node test/test-api.js"
+  },
+  "license": "UNLICENSED"
+}

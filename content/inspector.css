@@ -1,0 +1,83 @@
+/* Injected only while Token Peek is active on this page. */
+.tp-hover-outline {
+  outline: 2px solid #6366f1 !important;
+  outline-offset: -1px !important;
+  cursor: crosshair !important;
+}
+
+#tp-panel {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+  bottom: 16px;
+  right: 16px;
+  width: 340px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #0f1115;
+  color: #e6e8ec;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.45);
+  padding: 14px;
+}
+
+#tp-panel * { box-sizing: border-box; }
+
+#tp-panel h3 {
+  all: initial;
+  display: block;
+  color: #fff;
+  font: 600 14px -apple-system, sans-serif;
+  margin-bottom: 8px;
+}
+
+#tp-panel .tp-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid #22252b;
+}
+
+#tp-panel .tp-k { color: #9aa0ad; }
+#tp-panel .tp-v {
+  color: #e6e8ec;
+  text-align: right;
+  word-break: break-all;
+  cursor: pointer;
+}
+#tp-panel .tp-v:hover { color: #818cf8; }
+
+#tp-panel .tp-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#tp-panel button {
+  all: unset;
+  cursor: pointer;
+  background: #1c1f26;
+  color: #e6e8ec;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: center;
+  flex: 1;
+}
+#tp-panel button:hover { background: #2a2e37; }
+#tp-panel button.tp-primary { background: #6366f1; color: #fff; }
+#tp-panel button.tp-primary:hover { background: #7577f3; }
+
+#tp-panel .tp-close {
+  all: unset;
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  cursor: pointer;
+  color: #9aa0ad;
+  font-size: 16px;
+}

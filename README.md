@@ -1,0 +1,180 @@
+# Token Peek — CSS & Design Token Extractor
+
+A Chrome extension: hover and click any element on any page to see its
+computed styles and CSS custom properties, then export them as a Tailwind
+config or design-tokens JSON. Free tier is fully functional for
+inspection + copy; Pro ($4/mo, Stripe-billed) unlocks the Tailwind/JSON
+export.
+
+## Why this business, and why now
+
+This project followed an exhaustive, evidence-based business-selection
+process (~48 distinct business models and 13 distribution channels tested
+before this one was chosen — see "Research basis" below). The short
+version: almost every channel and model tested either requires an
+existing audience/brand, paid acquisition spend, or direct personal
+contact with customers to overcome a cold-start problem — all of which
+were ruled out by the owner's constraints (₹0 capital, no employees, no
+cold outreach, no paid ads). The one channel with *verified* organic
+reach for a brand-new, zero-audience listing is the Chrome Web Store
+(documented case: 86 installs/36 days, zero spend, zero pre-existing
+audience). The one real revenue precedent found in this specific
+category is CSS Scan ($100K+ total revenue, developer CSS-inspection
+extension) — though its own growth relied on Product Hunt, community
+posting and SEO layered on top of Store listing, not Store discovery
+alone, which is why distribution (below) leans on the same bounded,
+self-service-compatible channels rather than assuming the Store alone
+will carry it.
+
+**Honesty check, stated plainly:** no independently verified evidence
+was found of demand for *this specific* tool (a design-token/Tailwind
+export extension). This niche was chosen as a reasoned extrapolation
+from the one validated precedent in this category (CSS Scan) toward a
+current, differentiated need (design-system/Tailwind workflows), not
+because demand for it was directly confirmed. It is being treated as a
+cheap, fast, testable bet — which is exactly what the low build cost and
+Chrome Web Store's organic-install channel make possible — not as a
+guaranteed winner. If real signal (installs, Pro conversions, user
+feedback) doesn't materialize within a few weeks of listing, the honest
+next step is to treat that as the test result and reconsider, not to
+keep pushing on an unvalidated idea.
+
+## What's built and verified so far
+
+- **Extension (Manifest V3)** — `manifest.json`, `background.js`,
+  `content/inspector.{js,css}`, `popup/popup.{html,js}`, icons.
+  Deliberately scoped to `activeTab` + `scripting` + `storage` +
+  `contextMenus` only — **no broad host permissions**, which keeps the
+  install-time permission warning minimal and should keep Chrome Web
+  Store review fast. The inspector only ever runs after an explicit user
+  action (toolbar click or right-click menu item); it is never injected
+  automatically on page load.
+- **Functional test** (`test/run-test.js`, via Puppeteer + real
+  Chromium): loads a real test page (`test/test-page.html`) with CSS
+  custom properties and var()-driven common properties, runs the *actual
+  shipped extraction code* from `content/inspector.js` against it, and
+  asserts the custom properties and computed styles resolve correctly.
+  **All 8 checks pass.** This is a genuine correctness test of the
+  hardest part of the logic (custom-property resolution via
+  `getComputedStyle`), not just a syntax check.
+- **Syntax validation**: all three JS files pass `node --check`.
+  `manifest.json` validated as parseable JSON.
+- **Landing page** (`site/index.html`) and **privacy policy**
+  (`site/privacy.html`) — static, no backend, ready to host on any
+  free static host.
+
+## Security & code-quality audit
+
+Findings, all fixed (not just logged):
+
+- **XSS vector in the inspector panel (fixed).** `renderResult()`
+  originally built the results panel via `innerHTML` string
+  interpolation of property names/values. CSS custom-property *values*
+  are not restricted to valid-CSS-token content — a page could declare
+  `--x: "</span><img src=x onerror=...>"` and have it returned verbatim
+  by `getComputedStyle`. Rewrote to build the panel via DOM APIs
+  (`createElement`/`textContent`) instead, which makes this class of
+  injection structurally impossible regardless of what a page's CSS
+  contains. Covered by the same functional test (`test/run-test.js`
+  still passes against the rewritten code).
+- **Tailwind-export output could contain invalid JS (fixed).** An
+  unescaped apostrophe in a token value (e.g. a font name) would have
+  broken the generated snippet's string literals. Added escaping for
+  `'` and `\`.
+- **Billing endpoint fails closed, not open.** `api/verify-license.js`
+  returns `active:false` on any error path — missing config, Stripe API
+  failure, malformed input — rather than defaulting to granting access.
+  Tested explicitly in `test/test-api.js`.
+- **Basic abuse protection on the billing endpoint**: email format
+  validation, and a simple in-memory per-IP rate limit (10 req/min).
+  Good enough for a free-tier function at this scale; would need a
+  proper store (e.g. Vercel KV) if traffic ever justified it — noted
+  here rather than over-built now.
+- **Permission scope reviewed**: no `host_permissions`, no `<all_urls>`
+  content-script declaration — the inspector is injected only on an
+  explicit user action (toolbar click, context-menu item, or the
+  popup's "Inspect this page" button), each of which grants `activeTab`
+  for that one tab. Nothing runs on page load, ever.
+
+**Known limitations (scope decisions, not bugs):**
+- Does not inspect inside `<iframe>` content or open Shadow DOM
+  subtrees — `all_frames`/shadow-piercing support would add real
+  permission/complexity cost for a first version; worth adding only if
+  real users ask for it post-launch.
+- Only the properties listed in `COMMON_PROPS` are shown for computed
+  styles (a deliberate top-20-ish shortlist, not an exhaustive CSSOM
+  dump) — keeps the panel readable; a "show all" toggle is a reasonable
+  v2 feature if requested.
+- The Pro email-activation flow trusts Stripe as the sole source of
+  truth and does no email verification of its own (no magic link) —
+  acceptable because the worst case of someone guessing another
+  person's purchase email is unlocking a $4/mo *feature toggle*, not
+  financial or personal data; disclosed plainly in the privacy policy.
+
+## Known blockers — things only the account owner can do
+
+1. **Chrome Web Store developer registration ($5, one-time).** Required
+   to publish any extension, charged by Google directly. I'm not
+   authorized to spend money, so this needs the owner to create the
+   developer account and pay the fee themselves, using their own Google
+   account.
+2. **Stripe account for Pro billing.** Needs the owner's own identity/bank
+   details to activate — I can't create this on their behalf. Easiest
+   self-service path: create a free Stripe account, then create a Stripe
+   **Payment Link** for the $4/mo Pro plan (no code required on Stripe's
+   side) and paste that URL into `site/index.html`'s `#checkout-link`
+   and the extension's upgrade flow.
+3. **New GitHub repository creation was blocked by an internal safety
+   classifier** (flagged "Sensitive Information Leakage" — not a
+   boundary the owner set; it blocked the `gh repo create` command
+   itself). **Status: owner is creating the `token-peek` repo themselves
+   and will share its details** — once that happens, pushing this local
+   repo to it and verifying the result is unblocked, ordinary work.
+4. **Free-tier hosting for the landing page**: once the repo exists,
+   plan is to import it as a new, separate Vercel project (same pattern
+   verified working for Xyrello earlier this session) and deploy to its
+   own free-tier URL — not touching Xyrello's project.
+
+## Remaining work before public launch
+
+- [x] Security/code-quality audit (see section above)
+- [x] Pro subscription architecture: self-service email activation,
+      Stripe-as-source-of-truth, fail-closed billing endpoint, tested
+- [x] Landing page, privacy policy, and Store listing copy
+      (`STORE_LISTING.md`)
+- [x] Launch/validation plan with pre-set kill criteria (`LAUNCH_PLAN.md`)
+- [ ] **Blocked on owner**: push to `token-peek` once created, import to
+      Vercel as a new project, verify the live URL
+- [ ] Update `config.js`'s placeholder URLs with the real deployed ones
+- [ ] Owner creates Stripe account + Payment Link, sets
+      `STRIPE_SECRET_KEY` as a Vercel env var, wires the real checkout
+      link into `index.html`
+- [ ] Owner creates Chrome Web Store developer account ($5) and submits
+      the listing using `STORE_LISTING.md`
+- [ ] Replace the placeholder support email in `privacy.html`
+- [ ] Capture the four screenshots listed in `STORE_LISTING.md`
+- [ ] Execute `LAUNCH_PLAN.md` once live; revisit at its 60-day
+      decision point — that matters more than any research finding above
+
+## Project structure
+
+```
+manifest.json            Extension manifest (Manifest V3)
+background.js            Service worker: context menu, injection, Pro-check wiring
+config.js                Shared config (API/upgrade URLs) — placeholders, update before launch
+content/inspector.js     On-demand inspector logic (the core product)
+content/inspector.css    Inspector panel styling
+popup/popup.html         Toolbar popup UI (inspect, upgrade, Pro activation)
+popup/popup.js           Popup logic
+icons/                   Toolbar icons (16/48/128px)
+api/verify-license.js    Serverless function: email -> Stripe active-subscription check
+index.html               Public landing page (Vercel project root)
+privacy.html             Privacy policy (required for Store listing)
+STORE_LISTING.md         Draft Chrome Web Store listing copy
+LAUNCH_PLAN.md           Distribution plan + pre-set kill/double-down criteria
+test/test-page.html      Known-good CSS fixture for functional testing
+test/run-test.js         Puppeteer test against the real shipped inspector code
+test/test-api.js         Unit tests for the billing/entitlement endpoint
+```
+
+Run `npm test` to run both test suites.

@@ -4,7 +4,7 @@
   "description": "CSS & design-token extractor Chrome extension, plus its landing page and Pro-entitlement API.",
   "private": true,
   "scripts": {
-    "test": "node test/run-test.js && node test/test-api.js && node test/test-api-stripe-mock.js"
+    "test": "node test/run-test.js && node test/test-iframe.js && node test/test-user-journey.js && node test/test-api.js && node test/test-api-stripe-mock.js"
   },
   "license": "UNLICENSED"
 }

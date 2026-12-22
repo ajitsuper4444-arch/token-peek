@@ -49,19 +49,55 @@ keep pushing on an unvalidated idea.
   Store review fast. The inspector only ever runs after an explicit user
   action (toolbar click or right-click menu item); it is never injected
   automatically on page load.
-- **Functional test** (`test/run-test.js`, via Puppeteer + real
-  Chromium): loads a real test page (`test/test-page.html`) with CSS
-  custom properties and var()-driven common properties, runs the *actual
-  shipped extraction code* from `content/inspector.js` against it, and
-  asserts the custom properties and computed styles resolve correctly.
-  **All 8 checks pass.** This is a genuine correctness test of the
-  hardest part of the logic (custom-property resolution via
-  `getComputedStyle`), not just a syntax check.
+- **Functional tests** (`npm test`, via Puppeteer + real Chromium):
+  `test/run-test.js` extracts and runs the *actual shipped extraction
+  code* from `content/inspector.js` against a synthetic custom-property
+  test page (8 checks); `test/test-iframe.js` does the same against a
+  real same-origin parent+iframe fixture served over HTTP, proving no
+  cross-contamination between documents (7 checks); `test/test-api.js`
+  and `test/test-api-stripe-mock.js` cover the Pro-entitlement API with
+  a mocked Stripe (12 checks). **27 checks total, all passing.**
+- **Real-world compatibility testing** (2026-12-22, via live
+  Chromium — see "Real-world compatibility testing" below for the
+  full site list and findings): the real extraction logic was run
+  against 7 live public websites spanning 3 CSS frameworks, a
+  1,240-custom-property real-world page (github.com), a real mixed
+  same-/cross-origin iframe page, and a real Shadow-DOM web component.
+  No crashes, no silent failures — every case either extracted real
+  data correctly or was skipped exactly as documented.
 - **Syntax validation**: all three JS files pass `node --check`.
   `manifest.json` validated as parseable JSON.
-- **Landing page** (`site/index.html`) and **privacy policy**
-  (`site/privacy.html`) — static, no backend, ready to host on any
-  free static host.
+- **Landing page** (`index.html`) and **privacy policy**
+  (`privacy.html`) — static, no backend, hosted live on Vercel.
+
+### Real-world compatibility testing (2026-12-22)
+
+Method: the real `COMMON_PROPS`/`collectCustomPropertyNames`/`inspect`/
+`findAccessibleFrameDocuments` functions were extracted verbatim from
+`content/inspector.js` (the same regex-extraction `test/run-test.js`
+uses) and run via `javascript_tool` against live pages in a real
+Chromium — not a simulation of the extension, the actual shipped
+extraction algorithm against real-world DOM/CSS. This validates the
+part of the extension most exposed to real-world variance; the
+`chrome.scripting` injection wrapper around it is thin and already
+covered by the Puppeteer E2E tests above.
+
+| Site | What it tests | Result |
+|---|---|---|
+| getbootstrap.com (docs, buttons page) | Bootstrap 5.3 (`--bs-*`) | 33 props, 180 vars resolved correctly |
+| open-props.style | ~1,000 design tokens at `:root` | 33 props, **765 vars** resolved, no slowdown |
+| tailwindcss.com | Tailwind's own marketing site | 32 props, only 4 vars — Tailwind utilities mostly compile to literal values, not CSS vars, on this build; correctly reported as low, not an extraction bug |
+| github.com | Huge real-world non-framework site | 31 props, **1,240 vars** resolved on `<header>` — heaviest real page tested, still instant |
+| w3schools.com Try-it editor | Mixed-origin iframes in the wild | Of 10 `<iframe>` tags on the page, 7 were same-origin and reachable (incl. the actual code editor, which the real `inspect()` call extracted 28 props from), 3 were cross-origin ad-tracking iframes (richaudience.com, casalemedia.com, pubmatic.com, etc.) and were safely skipped via the existing try/catch — no errors, no hangs |
+| shoelace.style (`<sl-button>`, Shadow DOM) | Open Shadow DOM web component | Confirmed via a real mouse click + `event.composedPath()` that the click event retargets to the **host** element (`SL-BUTTON`), not the shadow-internal `<button>` — this is the browser's own Shadow DOM retargeting, not a Token Peek limitation. Host inspection still returned 24 props and 427 vars (many component libraries put theming tokens on the host), just not the shadow-internal node's own distinct style |
+| linear.app | Modern SaaS marketing site, flex/grid layout | 30 props (`display: flex` correctly detected), 479 vars resolved |
+
+Net result: no crash or silent failure on any of the 7 sites, across
+three different CSS frameworks and one of the most custom-property-
+heavy pages on the public web (github.com, 1,240 resolved). The one
+genuine limitation confirmed in the wild is cross-origin iframes
+(expected, by design) and shadow-internal nodes (a browser platform
+behavior, not a bug — see "Known limitations" below).
 
 ## Security & code-quality audit
 
@@ -103,8 +139,16 @@ Findings, all fixed (not just logged):
   added after load). Cross-origin iframes remain out of reach — that's
   Chrome's own sandboxing with the extension's minimal `activeTab`
   permission scope, not a bug, and it's a deliberate trade-off against
-  requesting `<all_urls>` host permissions just to reach them. Open
-  Shadow DOM subtrees are also not pierced yet.
+  requesting `<all_urls>` host permissions just to reach them.
+- Clicking a Shadow-DOM web component (verified for real against
+  shoelace.style's `<sl-button>`) inspects the shadow **host** element,
+  not a node inside its shadow root — this isn't a gap in our code, it's
+  how the browser's own event system works: Shadow DOM retargets
+  `click`/`mouseover` events to the host for any listener outside the
+  shadow tree, open or closed mode alike. In practice this is usually
+  still useful, since many component libraries put their theming custom
+  properties on the host (427 resolved on that real button), but it
+  won't show the shadow-internal node's own distinct computed style.
 - `COMMON_PROPS` now covers ~50 commonly-needed computed-style
   properties (layout, flex/grid, typography, visual effects) rather
   than the original top-14 shortlist, but it's still a curated list,

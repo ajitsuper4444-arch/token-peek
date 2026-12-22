@@ -7,15 +7,21 @@
 // iframe produces a correctly-resolved result (proving the iframe's own
 // document, not the top page's, was scanned for custom properties).
 const puppeteer = require("puppeteer");
+const path = require("path");
+const { buildTestExtension } = require("./helpers/build-test-extension");
+const { startStaticServer } = require("./helpers/static-server");
 
-const EXT_PATH = "/tmp/tp-test-ext"; // test-only copy with host_permissions, same as real-site-test.js
-const FIXTURE_URL = "http://127.0.0.1:8744/parent.html";
+const PORT = 8744;
+const FIXTURE_URL = `http://127.0.0.1:${PORT}/parent.html`;
 
 (async () => {
+  const extPath = buildTestExtension();
+  const server = await startStaticServer(path.join(__dirname, "fixtures", "iframe"), PORT);
+
   const browser = await puppeteer.launch({
     headless: true,
     protocolTimeout: 60000,
-    args: [`--disable-extensions-except=${EXT_PATH}`, `--load-extension=${EXT_PATH}`, "--no-sandbox"]
+    args: [`--disable-extensions-except=${extPath}`, `--load-extension=${extPath}`, "--no-sandbox"]
   });
 
   let swTarget = null;
@@ -30,10 +36,10 @@ const FIXTURE_URL = "http://127.0.0.1:8744/parent.html";
   await page.goto(FIXTURE_URL, { waitUntil: "load" });
   await new Promise((r) => setTimeout(r, 300));
 
-  const tabId = await worker.evaluate(async () => {
+  const tabId = await worker.evaluate(async (port) => {
     const tabs = await chrome.tabs.query({});
-    return tabs.find((t) => t.url && t.url.includes("127.0.0.1:8744")).id;
-  });
+    return tabs.find((t) => t.url && t.url.includes(`127.0.0.1:${port}`)).id;
+  }, PORT);
   await worker.evaluate(async (tabId) => {
     await chrome.scripting.insertCSS({ target: { tabId }, files: ["content/inspector.css"] });
     await chrome.scripting.executeScript({ target: { tabId }, files: ["content/inspector.js"] });
@@ -63,6 +69,7 @@ const FIXTURE_URL = "http://127.0.0.1:8744/parent.html";
   });
 
   await browser.close();
+  await new Promise((resolve) => server.close(resolve));
 
   const checks = [
     ["top element: --top-accent resolves", topResult["--top-accent"] === "#e11d48"],

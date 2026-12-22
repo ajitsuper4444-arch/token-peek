@@ -109,10 +109,10 @@
   panel.innerHTML = `
     <span class="tp-close" title="Close Token Peek">&times;</span>
     <h3>Token Peek</h3>
-    <div id="tp-body"><em style="color:#9aa0ad">Click any element on the page…</em></div>
+    <div id="tp-body"><em style="color:#9aa0ad">Hover to highlight, click any element on the page…</em></div>
     <div class="tp-actions" style="display:none" id="tp-actions">
-      <button id="tp-copy-json">Copy JSON</button>
-      <button id="tp-copy-tw" class="tp-primary">Export Tailwind (Pro)</button>
+      <button id="tp-copy-json" title="Copy all results as JSON">Copy JSON</button>
+      <button id="tp-copy-tw" class="tp-primary" title="Requires Pro">Export Tailwind (Pro)</button>
     </div>
   `;
   document.documentElement.appendChild(panel);
@@ -171,6 +171,7 @@
         vEl.className = "tp-v";
         vEl.textContent = v;
         vEl.dataset.copy = v;
+        vEl.title = "Click to copy";
         row.appendChild(kEl);
         row.appendChild(vEl);
         body.appendChild(row);

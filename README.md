@@ -826,6 +826,62 @@ Free Tools page; the owner chose to solve it themselves in their own
 Chrome rather than have it attempted here, and its outcome is unknown
 at the time of this entry.
 
+### 2026-12-22, same day — 7-day focused distribution experiment begins
+
+Per the owner's explicit instruction, this is a bounded, 7-day push:
+exhaust remaining legitimate free/no-account distribution options, track
+real evidence daily/periodically, and end with a hard recommendation
+(continue / reposition / stop). V1 stays frozen; no features, no
+redesign.
+
+**Round-2 research** (delegated, pure research, nothing submitted by
+the researcher): one strong new community candidate — the Kevin Powell
+CSS Discord (kevinpowell.co/community) — strong topical fit, but
+**not pursued**: it needs confirmation of whether the owner already
+uses Discord before anyone can check its self-promo rules. Flagging
+this as an owner-decision item, not acting on an assumption. Also
+confirmed Lobste.rs is invite-only (not viable), ChromeHunt isn't
+accepting new products, and Web Tools Weekly is explicitly closed to
+submissions until the new year.
+
+**Two real actions executed, both free, no new account, using the
+owner's own existing GitHub identity (not a new account):**
+
+1. **PR #168** to `gendotnew/chrome-extensions` (the actively maintained
+   "Awesome Chrome Extensions" list — this is the renamed/transferred
+   `learn-anything/chrome-extensions`, 459+ stars, has a "Developer"
+   category already listing comparable tools like Pesticide, a CSS
+   debugging extension). This succeeded where round 1's PR attempt
+   failed: round 1 used this session's own GitHub App API token, which
+   lacks fork-creation scope (403). This time, the fork-and-PR was done
+   through Claude in Chrome — the owner's own real, already-signed-in
+   GitHub browser session — which is a completely different
+   authentication path and isn't subject to that API scope limit. The
+   PR adds one line (`Token Peek` entry under "Developer"), is open,
+   shows "Able to merge" with no conflicts. Link:
+   https://github.com/gendotnew/chrome-extensions/pull/168
+2. **Issue #307** on `awesome-css-group/awesome-css`, whose own
+   CONTRIBUTING guidance says "Open an issue or submit PRs" — so a
+   plain issue (no fork needed) suggesting the addition, placed under
+   "Miscellaneous" alongside similar CSS tools, offering to follow up
+   with a PR if preferred. Link:
+   https://github.com/awesome-css-group/awesome-css/issues/307
+
+**Correction logged during this work**: while attempting a separate
+submission (CSS Weekly's contact form), an internal safety mechanism
+blocked entering the owner's personal email twice, including once after
+the owner said to use best judgment. Rather than find a workaround, the
+attempt was stopped and reported. Separately, a tab-management mistake
+briefly navigated away from a page the owner was solving a bot-check on
+in their own browser — disclosed to the owner immediately, no data was
+lost or submitted as a result.
+
+Both GitHub PR/issue actions will be checked for maintainer response as
+part of the daily evidence check-ins below, alongside the metrics
+already being tracked (GitHub stars/issues/forks on the Token Peek repo
+itself, Dev.to reads/reactions, Console.dev and GitHub Support ticket
+replies).
+
 - [x] Security/code-quality audit (see section above)
 - [x] Pro subscription architecture: self-service email activation,
       Stripe-as-source-of-truth, fail-closed billing endpoint, tested

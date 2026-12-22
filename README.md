@@ -442,6 +442,19 @@ and execute what's actually accessible:
   — left as a 30-second task for the owner.
 - Reddit, Hashnode, Hacker News, Indie Hackers: not retried, per
   explicit instruction.
+- **Directory research, honestly summarized**: checked roughly a dozen
+  "submit your tool" directories found via web search. Most either
+  require a verified account (AlternativeTo, most Tally-form-based
+  AI-tool directories), charge a listing fee ($99 one-time on one;
+  payment-gated after "approval" on another), or are explicitly AI-tool
+  directories where Token Peek (not an AI tool) would be a genuine
+  category mismatch, not a real fit (e.g. tooldirectory.ai — checked
+  its live category list: AI Agents, AI Infrastructure, AI/ML Models,
+  etc. — skipped deliberately, not attempted). TOOOLS.design (above)
+  was the one found that's both free-with-no-account and a genuine
+  category fit (design/dev tooling). Worth another look later if the
+  owner finds more candidates, but not worth submitting to a mismatched
+  directory just to have another entry in this log.
 
 ## Remaining work before public launch
 

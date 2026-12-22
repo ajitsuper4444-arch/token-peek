@@ -1,12 +1,17 @@
 # Token Peek — CSS & Design Token Extractor
 
-A Chrome extension: hover and click any element on any page to see its
-computed styles and CSS custom properties, then copy any value — or the
-whole result as JSON — instantly. Free tier is fully functional for
-inspection + copy, JSON export included; Pro ($4/mo, Stripe-billed, not
-yet purchasable) unlocks a one-click Tailwind config export.
+A Chrome and Microsoft Edge extension: hover and click any element on
+any page to see its computed styles and CSS custom properties, then
+copy any value — or the whole result as JSON — instantly. Free tier is
+fully functional for inspection + copy, JSON export included; Pro
+($4/mo, Stripe-billed, not yet purchasable) unlocks a one-click
+Tailwind config export.
 
-**Status: Version 1.0.0, publicly launched (2026-12-22).** Feature
+**Status: Version 1.0.0, publicly launched (2026-12-22).** Submitted to
+the Microsoft Edge Add-ons store and awaiting Microsoft's review;
+not yet submitted to the Chrome Web Store. The same v1.0.0 package
+(manual install) works on both browsers today — see Install below.
+Feature
 development is frozen as of commit `989cc22` (tagged `v1.0.0-beta`
 locally; pushed as the branch `v1-baseline-marker` since this session's
 GitHub App permissions allow branch pushes but reject tag pushes with an
@@ -67,8 +72,12 @@ hand-edited mockups.
 
 ## Install
 
-No Chrome Web Store listing yet (see Limitations), so this is a short
-manual install:
+Neither store listing is live yet (see Limitations), so this is a short
+manual install using your browser's own Developer Mode. Steps are the
+same shape on both browsers — only the extensions-page address and
+toolbar icon differ.
+
+**Google Chrome:**
 
 1. Download [`token-peek-extension.zip`](token-peek-extension.zip) from
    this repo (or build it yourself from source — nothing here is
@@ -83,8 +92,31 @@ manual install:
 7. Hover to highlight an element, click it to see its styles in the
    panel, then click any value (or "Copy JSON") to copy it.
 
-The same steps, with screenshots, are also on the
-[landing page](https://token-peek.vercel.app/#try-it).
+**Microsoft Edge:**
+
+1. Download and unzip the same
+   [`token-peek-extension.zip`](token-peek-extension.zip).
+2. Open `edge://extensions`, turn on "Developer mode" (left sidebar).
+3. Click "Load unpacked" and select the unzipped folder.
+4. Click the extensions (puzzle-piece) icon in Edge's toolbar and pin
+   Token Peek.
+5. On any normal webpage, click the Token Peek icon, then "Inspect this
+   page" — or right-click any element and choose "Inspect with Token
+   Peek".
+6. Hover to highlight an element, click it to see its styles in the
+   panel, then click any value (or "Copy JSON") to copy it.
+
+Verified in a real Microsoft Edge install (2026-12-22): the extension
+installs via Load unpacked, activates, opens the inspection panel, and
+displays computed CSS properties correctly. (Copy, JSON export, and
+same-origin iframe inspection follow the same code path validated on
+Chrome, but haven't each been individually re-confirmed on Edge yet.)
+
+Once each store listing is approved, installing will be one click from
+that store instead of this manual process — the
+[landing page](https://token-peek.vercel.app/#try-it) will link it the
+moment it's live. The same manual steps, with screenshots, are also on
+the [landing page](https://token-peek.vercel.app/#try-it) today.
 
 ## Limitations
 
@@ -106,6 +138,10 @@ Stated plainly, not buried:
 - **No Chrome Web Store listing yet** — manual install only (see Install
   above). The $5 Chrome Web Store developer registration is a real-money
   step the project owner hasn't authorized yet.
+- **Microsoft Edge Add-ons listing is submitted, not yet live** —
+  it's in Microsoft's review queue (free registration, no cost
+  incurred). Manual install works today on Edge in the meantime (see
+  Install above).
 
 ## Privacy
 

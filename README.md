@@ -758,6 +758,39 @@ Tests: 37/37 pass. Committed (`812a9b2`), pushed, confirmed live via a
 direct JS check of the deployed page's H1, meta description, and
 pricing-card text.
 
+### 2026-12-22, same day — second evidence snapshot (exact numbers this time)
+
+Per the "active user acquisition" instruction's evidence-report
+requirement. This pass used Dev.to's own author-only analytics
+dashboard (exact counts), not the public bucketed view-counter used in
+the previous snapshot, so the Dev.to row below is more precise than
+the earlier "< 25" estimate — it supersedes it, it isn't a new drop in
+traffic.
+
+| Channel | Metric | Value | Source |
+|---|---|---|---|
+| Dev.to (tokenpeek_dev post) | Reads, lifetime | **2** | Author analytics dashboard, "Infinity" range (exact count, not the bucketed public counter) |
+| Dev.to | Reactions, lifetime | 0 | same |
+| Dev.to | Comments, lifetime | 0 | same |
+| Dev.to | Bookmarks, lifetime | 0 | same |
+| Dev.to | New followers, lifetime | 0 | same |
+| GitHub (ajitsuper4444-arch/token-peek) | Stars | 0 | `api.github.com/repos/.../token-peek` |
+| GitHub | Open issues | 0 | same |
+| GitHub | Forks | 0 | same |
+| ZIP downloads | — | Not independently measurable | No paid Vercel Analytics — unchanged, known gap |
+| Console.dev submission | Status | Auto-acknowledged ("we'll review it for the next newsletter... aren't able to reply individually"), no individual acceptance/rejection yet | Gmail, reply received same minute as submission (auto-reply, not a human review outcome) |
+| GitHub Support ticket (#5190546, dangling-commit purge) | Status | Automated receipt confirmation only, no resolution yet | Gmail |
+| TOOOLS.design | Listing status | Still not visible in the live directory (checked by loading the site; "Token Peek" does not appear) | Direct check, one-time per instruction |
+
+**Reading this honestly**: this is a lower, more precise number than
+the previous snapshot's estimate, not a regression — 2 lifetime reads
+on Dev.to, zero reactions/comments/stars/issues/forks, and zero
+confirmed installs. Nothing here indicates meaningful distribution
+reach yet. Every reply received (Console.dev, GitHub Support) is an
+automated acknowledgment, not a human decision or user action. This
+snapshot is a real, if discouraging, data point — it is being reported
+as-is rather than rounded up or read optimistically.
+
 - [x] Security/code-quality audit (see section above)
 - [x] Pro subscription architecture: self-service email activation,
       Stripe-as-source-of-truth, fail-closed billing endpoint, tested

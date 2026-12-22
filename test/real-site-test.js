@@ -11,23 +11,28 @@
 
 const path = require("path");
 const puppeteer = require("puppeteer");
+const { buildTestExtension } = require("./helpers/build-test-extension");
+const { startStaticServer } = require("./helpers/static-server");
 
-const EXT_PATH = "/tmp/tp-test-ext"; // test-only copy with "tabs" permission added, to drive this harness (see comment below)
 const SCREENSHOT_DIR = path.resolve(__dirname, "../dist/screenshots");
+const FIXTURE_DIR = path.resolve(__dirname, "fixtures/real-css-demo");
+const PORT = 8743;
 // Note: this sandbox's shell/network egress is allow-listed (package
 // registries + github.com for git only); Chromium launched from this shell
 // inherits that same proxy and cannot reach arbitrary public websites
 // (confirmed: direct attempts to github.com and an arbitrary public site
 // both failed with a proxy-level connection rejection, not an extension
 // bug). So this test uses real, unmodified, third-party production CSS
-// (Bootstrap 5.3.9 and Open Props 1.7.23, pulled as-is from npm) served
-// locally — genuinely real-world CSS, just not fetched live over the
-// public internet from this sandbox. The live production deployment
-// (token-peek.vercel.app) was separately verified working, including by a
-// real click-through in a real user-controlled browser — see the main
-// report for that evidence; it just can't be driven by this script.
+// (Bootstrap 5.3.9 and Open Props 1.7.23, pulled as-is from npm, committed
+// under test/fixtures/real-css-demo/) served locally via the same
+// self-contained static server helper the other E2E tests use — genuinely
+// real-world CSS, just not fetched live over the public internet from
+// this sandbox. The live production deployment (token-peek.vercel.app)
+// was separately verified working, including by a real click-through in a
+// real user-controlled browser — see the main report for that evidence;
+// it just can't be driven by this script.
 const SITES = [
-  { url: "http://127.0.0.1:8743/", label: "real-css-bootstrap-openprops", clickSelector: ".op-card h2" }
+  { url: `http://127.0.0.1:${PORT}/`, label: "real-css-bootstrap-openprops", clickSelector: ".op-card h2" }
 ];
 
 function assert(cond, msg) {
@@ -37,6 +42,9 @@ function assert(cond, msg) {
 
 (async () => {
   require("fs").mkdirSync(SCREENSHOT_DIR, { recursive: true });
+
+  const EXT_PATH = buildTestExtension();
+  const server = await startStaticServer(FIXTURE_DIR, PORT);
 
   const browser = await puppeteer.launch({
     headless: true,
@@ -158,6 +166,7 @@ function assert(cond, msg) {
     console.log("\nAll real-site checks passed.");
   } finally {
     await browser.close();
+    server.close();
   }
 })().catch((e) => {
   console.error(e);

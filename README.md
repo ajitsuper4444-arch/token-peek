@@ -14,6 +14,34 @@ HTTP 403 — a scope restriction, not something worked around). From here,
 only a critical defect reported by an actual user gets a code change;
 everything else is distribution, not development.
 
+**Try it:** [token-peek.vercel.app](https://token-peek.vercel.app) — 90-second
+demo, install steps, and the download link are all on that page.
+
+## Screenshots
+
+Inspecting a real `.btn.btn-primary` on unmodified, third-party Bootstrap
+5.3.9 CSS — every value shown (including the resolved `--bs-*` custom
+properties) is the actual computed result, not a mock:
+
+![Token Peek panel open on a real Bootstrap button, showing computed styles and resolved --bs-* custom properties](docs/screenshots/panel-real-bootstrap-css.png)
+
+Clicking any row copies it — the green flash confirms the copy:
+
+![A value row in the Token Peek panel flashing green after being clicked to copy](docs/screenshots/panel-click-to-copy.png)
+
+The popup — one click to start inspecting, or right-click any element
+and skip the popup entirely:
+
+![Token Peek popup with an Inspect this page button and a tip about right-click](docs/screenshots/popup-ui.png)
+
+Both panel screenshots above are generated from the real shipped code
+against real, unmodified Bootstrap/Open Props CSS served from
+`test/fixtures/real-css-demo/` (`test/real-site-test.js`, which writes to
+`dist/screenshots/`), and the popup screenshot is generated from the
+real `popup/popup.html` (`test/capture-popup-screenshot.js`, which writes
+directly to `docs/screenshots/popup-ui.png`) — none of these three are
+hand-edited mockups.
+
 ## Why this business, and why now
 
 This project followed an exhaustive, evidence-based business-selection

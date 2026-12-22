@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Token Peek — CSS & Design Token Extractor for Chrome</title>
-<meta name="description" content="Hover any element on any page to see its computed styles and CSS custom properties, then export them as a Tailwind config or design-tokens JSON." />
+<meta name="description" content="Hover any element on any page to see its computed styles and resolved CSS custom properties, then copy any value or the whole result as JSON instantly. A Tailwind config export is planned for Pro." />
 <style>
   :root { --bg:#0f1115; --panel:#161922; --ink:#e6e8ec; --muted:#9aa0ad; --accent:#6366f1; }
   * { box-sizing: border-box; }
@@ -34,8 +34,8 @@
 <body>
 <div class="wrap">
   <p style="display:inline-block; background:#2a2140; color:#c4b5fd; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; margin:0 0 16px;">Early preview — not yet on the Chrome Web Store</p>
-  <h1>See the CSS behind anything. Export it in one click.</h1>
-  <p class="lead">Token Peek is a Chrome extension for developers: hover any element on any live page, see its computed styles and CSS custom properties, then copy a Tailwind config or a design-tokens JSON file.</p>
+  <h1>See the CSS behind anything. Copy it in one click.</h1>
+  <p class="lead">Token Peek is a Chrome extension for developers: hover any element on any live page to see its computed styles and resolved CSS custom properties, then copy any value — or the whole result as JSON — instantly. (A one-click Tailwind config export is planned for Pro, not yet purchasable.)</p>
   <div class="cta" style="margin-bottom:12px;">
     <a class="btn primary" href="#demo">Watch the 90-second demo</a>
     <a class="btn secondary" href="/token-peek-extension.zip" download>Download the extension (.zip)</a>
@@ -47,7 +47,7 @@
       <source src="/demo.mp4" type="video/mp4" />
       Your browser doesn't support embedded video — <a href="/demo.mp4">download the demo</a> instead.
     </video>
-    <p style="color:var(--muted); font-size:13px; margin-top:10px;">90 seconds: inspecting a real element's computed styles and CSS custom properties, then exporting a Tailwind config.</p>
+    <p style="color:var(--muted); font-size:13px; margin-top:10px;">90 seconds: inspecting real elements' computed styles and CSS custom properties — including inside a same-origin iframe — then copying the result as JSON.</p>
   </div>
 
   <div class="grid">
@@ -72,7 +72,7 @@
   <div class="card" style="margin-bottom:56px;">
     <h3 style="font-size:16px; margin-bottom:10px;">Where this stands right now</h3>
     <p style="margin-bottom:10px;">This is an early, unproven preview — not yet submitted to the Chrome Web Store. We're testing whether this solves a real enough problem before investing further. Current limitations: same-origin iframes are inspectable, but cross-origin iframes and open Shadow DOM subtrees aren't yet; the computed-properties list now covers ~50 common properties but is still curated (not an exhaustive CSSOM dump); and Pro billing isn't wired up yet.</p>
-    <p style="margin:0;">If you try it, we'd genuinely like to know: did it save you real time, what's missing, and would a Tailwind/design-tokens export be worth paying for? <a href="https://github.com/ajitsuper4444-arch/token-peek/issues/new" style="color:var(--ink);">Open an issue</a> — bug reports, feature requests, and "I'd pay for X" are all welcome.</p>
+    <p style="margin:0;">If you try it, we'd genuinely like to know: did it save you real time, what's missing, and would a one-click Tailwind config export be worth paying for? (Copying the result as JSON is already free.) <a href="https://github.com/ajitsuper4444-arch/token-peek/issues/new" style="color:var(--ink);">Open an issue</a> — bug reports, feature requests, and "I'd pay for X" are all welcome.</p>
   </div>
 
   <div class="card" id="try-it" style="margin-bottom:56px;">
@@ -94,13 +94,12 @@
     <h2>Token Peek Pro</h2>
     <div class="price">$4<span>/month, once billing is live</span></div>
     <ul class="feat">
-      <li>✓ Everything in the free extension</li>
+      <li>✓ Everything in the free extension (including copying the full result as JSON — that's already free, not a Pro feature)</li>
       <li>✓ One-click Tailwind config export</li>
-      <li>✓ Design-tokens JSON export</li>
       <li>✓ Priority email support</li>
     </ul>
-    <p style="color:var(--muted); font-size:13px; margin:14px 0;">Pro isn't purchasable yet — we're validating demand first. If you'd actually pay for the Tailwind/JSON export, telling us matters more than a star or a "nice job":</p>
-    <a class="btn secondary" href="https://github.com/ajitsuper4444-arch/token-peek/issues/new?title=I%27d%20pay%20for%20Pro&body=What%20would%20you%20use%20the%20Tailwind%2Fdesign-tokens%20export%20for%3F" style="display:inline-block">Tell us you'd pay for this</a>
+    <p style="color:var(--muted); font-size:13px; margin:14px 0;">Pro isn't purchasable yet — we're validating demand first. If you'd actually pay for the one-click Tailwind config export, telling us matters more than a star or a "nice job":</p>
+    <a class="btn secondary" href="https://github.com/ajitsuper4444-arch/token-peek/issues/new?title=I%27d%20pay%20for%20Pro&body=What%20would%20you%20use%20the%20Tailwind%20config%20export%20for%3F" style="display:inline-block">Tell us you'd pay for this</a>
   </div>
 
   <footer>

@@ -8,7 +8,7 @@ itself needs the owner's $5 Chrome Web Store developer registration
 Token Peek — CSS & Design Token Extractor
 
 ## Summary (132 char max)
-Hover any element to see its computed styles and CSS custom properties. Export as a Tailwind config or design-tokens JSON.
+Hover any element to see its computed styles and CSS custom properties. Copy any value or the whole result as JSON — free.
 
 ## Category
 Developer Tools
@@ -40,7 +40,6 @@ clicked.
 
 **Pro ($4/month)**
 - One-click export as a ready-to-paste `tailwind.config.js` colors block
-- Export as a design-tokens JSON file
 - Priority email support
 
 **Privacy**

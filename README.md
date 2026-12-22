@@ -1,10 +1,10 @@
 # Token Peek — CSS & Design Token Extractor
 
 A Chrome extension: hover and click any element on any page to see its
-computed styles and CSS custom properties, then export them as a Tailwind
-config or design-tokens JSON. Free tier is fully functional for
-inspection + copy; Pro ($4/mo, Stripe-billed) unlocks the Tailwind/JSON
-export.
+computed styles and CSS custom properties, then copy any value — or the
+whole result as JSON — instantly. Free tier is fully functional for
+inspection + copy, JSON export included; Pro ($4/mo, Stripe-billed, not
+yet purchasable) unlocks a one-click Tailwind config export.
 
 **Status: Version 1 baseline, public beta (2026-12-22).** Feature
 development is frozen as of commit `989cc22` (tagged `v1.0.0-beta`
@@ -96,9 +96,10 @@ Stated plainly, not buried:
   exhaustive CSSOM dump.** If something you need isn't listed, open an
   issue — this list is the one thing still open to change post-freeze
   if it's a real gap for real usage.
-- **Pro billing isn't wired up yet.** The Tailwind/JSON export UI exists
-  but there's no way to actually pay for it yet — see "Known blockers"
-  below for why.
+- **Pro billing isn't wired up yet.** The Tailwind config export UI
+  exists but there's no way to actually pay for it yet — see "Known
+  blockers" below for why. (Copying the result as JSON is already free
+  and unrelated to Pro.)
 - **No Chrome Web Store listing yet** — manual install only (see Install
   above). The $5 Chrome Web Store developer registration is a real-money
   step the project owner hasn't authorized yet.
@@ -372,9 +373,8 @@ Findings, all fixed (not just logged):
    30 seconds for the owner to do directly on GitHub: repo page → gear
    icon next to "About" → paste a description and add topics. Suggested
    description: "Hover any element to see its computed CSS styles and
-   resolved custom properties (design tokens) — then copy them or
-   export as Tailwind config / JSON. Free Chrome extension, open
-   source." Suggested topics: `chrome-extension`, `css`,
+   resolved custom properties (design tokens) — then copy any value or
+   the whole result as JSON. Free Chrome extension, open source." Suggested topics: `chrome-extension`, `css`,
    `developer-tools`, `design-tokens`, `tailwindcss`, `css-variables`,
    `devtools`, `frontend`.
 

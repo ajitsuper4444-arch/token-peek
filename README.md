@@ -42,6 +42,95 @@ real `popup/popup.html` (`test/capture-popup-screenshot.js`, which writes
 directly to `docs/screenshots/popup-ui.png`) — none of these three are
 hand-edited mockups.
 
+## Features
+
+- **Hover-to-inspect** — click the toolbar icon (or right-click any
+  element → "Inspect with Token Peek"), then hover and click anything on
+  the page. No persistent access: it only runs on the page you asked it
+  to run on, after you ask.
+- **Real computed values, not guesses** — scans the page's own
+  stylesheets for CSS custom properties (design tokens) and resolves
+  their current computed value for the exact element you clicked, not
+  just the variable name. Also resolves ~50 common computed-style
+  properties (color, spacing, typography, shadows, layout, and more).
+- **Same-origin iframes** — the inspector follows same-origin iframes
+  (including ones added after the page loads, e.g. lazy-loaded embeds)
+  and scans each frame's own stylesheets separately.
+- **Copy anything instantly** — click any value in the panel to copy it,
+  or "Copy JSON" for the full result.
+- **Pro (not yet purchasable — see Limitations below)** — a one-click
+  `tailwind.config.js` colors block and a design-tokens JSON export,
+  built from the custom properties found on the page.
+
+## Install
+
+No Chrome Web Store listing yet (see Limitations), so this is a short
+manual install:
+
+1. Download [`token-peek-extension.zip`](token-peek-extension.zip) from
+   this repo (or build it yourself from source — nothing here is
+   obfuscated or bundled).
+2. Unzip it.
+3. Open `chrome://extensions`, turn on "Developer mode" (top right).
+4. Click "Load unpacked" and select the unzipped folder.
+5. Click the puzzle-piece icon in Chrome's toolbar and pin Token Peek.
+6. On any normal webpage, click the Token Peek icon, then "Inspect this
+   page" — or right-click any element and choose "Inspect with Token
+   Peek".
+7. Hover to highlight an element, click it to see its styles in the
+   panel, then click any value (or "Copy JSON") to copy it.
+
+The same steps, with screenshots, are also on the
+[landing page](https://token-peek.vercel.app/#try-it).
+
+## Limitations
+
+Stated plainly, not buried:
+
+- **Cross-origin iframes and open Shadow DOM subtrees** aren't
+  inspectable yet. Shadow DOM host elements still resolve real, often
+  useful data (component libraries frequently put theming custom
+  properties on the host), but the project doesn't reach inside an open
+  shadow tree. Same-origin iframes *are* supported (see Features above).
+- **The computed-properties list (~50 properties) is curated, not an
+  exhaustive CSSOM dump.** If something you need isn't listed, open an
+  issue — this list is the one thing still open to change post-freeze
+  if it's a real gap for real usage.
+- **Pro billing isn't wired up yet.** The Tailwind/JSON export UI exists
+  but there's no way to actually pay for it yet — see "Known blockers"
+  below for why.
+- **No Chrome Web Store listing yet** — manual install only (see Install
+  above). The $5 Chrome Web Store developer registration is a real-money
+  step the project owner hasn't authorized yet.
+
+## Privacy
+
+Token Peek only runs on a page after you click its toolbar icon or its
+right-click menu item. It does not run automatically or in the
+background. All inspection happens locally in your browser — no page
+content, styles, or browsing data is ever sent to a server. The one
+exception: if you activate Pro, the email you type is sent to a
+verification endpoint that asks Stripe whether that email has an active
+subscription, and nothing else is sent or stored beyond that one check.
+Full policy: [`privacy.html`](privacy.html).
+
+Permissions requested, and why: `activeTab` (read the current tab only
+after you click the icon or menu item), `scripting` (inject the
+inspector panel on that same explicit action), `storage` (remember Pro
+activation status locally), `contextMenus` (the right-click entry
+point). No host permissions are requested, and no remote code is
+executed.
+
+---
+
+## Project journal (internal — how and why this was built)
+
+Everything below this line is the project owner's own working notes:
+the reasoning behind the bet, what's been verified, audit results, known
+blockers, and a dated evidence log. Not necessary reading to use or
+evaluate the extension itself — see Features/Install/Limitations/
+Privacy above for that.
+
 ## Why this business, and why now
 
 This project followed an exhaustive, evidence-based business-selection
@@ -273,6 +362,21 @@ Findings, all fixed (not just logged):
    tags. Not routed around; the same commit is marked instead via the
    `v1-baseline-marker` branch, pushed successfully, plus the "Status"
    line at the top of this file.
+8. **Repo-settings writes (description, topics) return HTTP 403** —
+   `gh repo edit --description` / `--add-topic` both fail with
+   `Repository settings writes are not permitted through this proxy`,
+   even though this is our own repo and ordinary content pushes to it
+   work fine. This is a different restriction from #7 above (that one
+   was about writing to *other* repos; this one is about the repo
+   *settings* API specifically, as opposed to its git contents). Takes
+   30 seconds for the owner to do directly on GitHub: repo page → gear
+   icon next to "About" → paste a description and add topics. Suggested
+   description: "Hover any element to see its computed CSS styles and
+   resolved custom properties (design tokens) — then copy them or
+   export as Tailwind config / JSON. Free Chrome extension, open
+   source." Suggested topics: `chrome-extension`, `css`,
+   `developer-tools`, `design-tokens`, `tailwindcss`, `css-variables`,
+   `devtools`, `frontend`.
 
 ## Evidence log (public-beta distribution phase)
 

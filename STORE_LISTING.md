@@ -81,9 +81,6 @@ via `chrome.storage.local` for this screenshot only; it never touched
 billing, Stripe, or any real account.
 
 ## Support email
-Needs a real address before submission. `privacy.html` currently points
-to the GitHub issues page instead of a placeholder email (the owner
-asked that no fake address be published as if valid) — once a real
-support address exists, replace that GitHub-issues line in
-`privacy.html`'s Contact section with it, and the Chrome Web Store
-listing's own support-email field.
+**[redacted-personal-email]** — now live on `privacy.html`'s Contact
+section. Use the same address for the Chrome Web Store listing's own
+support-email field when the Store submission happens.

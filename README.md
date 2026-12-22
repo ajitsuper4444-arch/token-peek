@@ -610,6 +610,21 @@ Console.dev submission for their approval rather than send it blind:
   documented in the previous entry.
 - Full test suite re-run clean (37/37) after the `privacy.html` edit.
 
+### 2026-12-22, same day — real contact email added, Console.dev email sent
+
+The owner provided a real address: [redacted-personal-email].
+
+- `privacy.html`'s Contact section now lists this real address (alongside
+  the existing GitHub issues link), replacing the earlier GitHub-only
+  interim state.
+- `STORE_LISTING.md` updated to use it for the future Chrome Web Store
+  listing's support-email field.
+- **Console.dev submission sent** — 2026-12-22, to hello@console.dev,
+  from the owner's Gmail (via the connected Gmail connector, with the
+  owner's explicit go-ahead). Full text in
+  `outreach/console-dev-submission.md`. No reply yet.
+- Full test suite re-run clean (37/37).
+
 ## Remaining work before public launch
 
 - [x] Security/code-quality audit (see section above)

@@ -1,7 +1,9 @@
-# Console.dev submission email (DRAFT — not sent)
+# Console.dev submission email
 
-**Status: prepared, held for your approval. Will not be sent until you
-provide and approve a real contact/reply-to email address.**
+**Status: SENT** — 2026-12-22, to hello@console.dev, from
+[redacted-personal-email] (the real address the owner provided). Gmail
+message id `1a29d22582cbdb2d`. No reply yet; next evidence snapshot
+should check for one.
 
 Per Console.dev's own submission criteria (console.dev/selection-criteria):
 a plain email to hello@console.dev, no account needed. Their site also
@@ -13,7 +15,7 @@ back saying it doesn't fit beta, that's a fine, honest outcome.
 ---
 
 **To:** hello@console.dev
-**From:** *(needs your real address — see note below)*
+**From:** [redacted-personal-email]
 **Subject:** Tool submission: Token Peek — CSS & design-token extractor (free, open source)
 
 **Body:**
@@ -50,17 +52,10 @@ purchasable yet.
 Happy to answer any questions.
 
 Thanks,
-[Your name]
+Token Peek
+[redacted-personal-email]
 
 ---
 
-## What's needed from you before this can go out
-
-1. **A real reply-to/from email address.** Not invented here, per your
-   instruction. Once you have one, I'll insert it as the "From" and we
-   can also finally replace the placeholder in `privacy.html` with it.
-2. **Your name** (or however you want to sign it) in place of
-   `[Your name]`.
-3. **Your go-ahead** to actually send it, once the address is in place.
-
-Nothing above has been sent. This file is the whole draft.
+Sent as drafted above, signed generically ("Token Peek") rather than
+guessing the owner's name, since it wasn't provided.

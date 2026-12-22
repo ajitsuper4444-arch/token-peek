@@ -118,15 +118,37 @@ Findings, all fixed (not just logged):
    authorized to spend money, so this needs the owner to create the
    developer account and pay the fee themselves, using their own Google
    account.
-2. **Stripe account for Pro billing.** Needs the owner's own identity/bank
-   details to activate — I can't create this on their behalf. Easiest
-   self-service path: create a free Stripe account, then create a Stripe
-   **Payment Link** for the $4/mo Pro plan (no code required on Stripe's
-   side), paste that URL into `index.html`'s `#checkout-link`, and set
-   `STRIPE_SECRET_KEY` as an environment variable on the `token-peek`
-   Vercel project (Settings → Environment Variables). Until that's done,
-   the billing endpoint correctly fails closed (`active:false` for
-   everyone) — verified in production, see below.
+2. **Billing account for Pro.** Needs the owner's own identity/bank
+   details to activate — I can't create this on their behalf. **Research
+   finding (not previously known):** Stripe is **invite-only in India**
+   (no self-service sign-up at stripe.com — you must request an invite
+   from Stripe's sales team), and for *international* (non-INR) card
+   payments specifically, Stripe requires the account to be a
+   **registered Indian business** (sole proprietorship, LLP, or company)
+   — "the Stripe business can't be an individual"
+   (docs.stripe.com/india-exports). An unregistered individual account is
+   domestic/INR-only, which doesn't fit "global customers, ₹0 capital, no
+   registered entity."
+   **Recommended alternative:** [Dodo Payments](https://dodopayments.com)
+   is a Merchant-of-Record built specifically for Indian solo
+   developers/indie hackers selling internationally *without* a
+   registered company — individual KYC is just a PAN card, it handles
+   global tax compliance as the legal seller, and it explicitly supports
+   unregistered individuals (confirmed via their own docs/FAQ). Other
+   options in the same category: Polar, Creem. (Lemon Squeezy — the
+   previous default recommendation in this space — is winding down: no
+   new signups since Nov 2026, full shutdown March 2027, so not worth
+   integrating against now.)
+   **Decision needed from the owner:** keep `api/verify-license.js`
+   talking to Stripe's API directly (works once/if a Stripe account is
+   obtained — e.g. after registering a sole proprietorship, or if an
+   invite comes through), or switch the backend to Dodo Payments'
+   REST API, which is a small, contained change (same shape: check
+   customer email → active subscription → `{active: boolean}`) but not
+   yet done, since it's an architecture choice worth your sign-off
+   rather than something to swap silently. Either way, **no account of
+   either kind has been created** — this stays entirely research until
+   you decide.
 3. ~~New GitHub repository creation~~ — **Resolved.** Repo created by the
    owner at `github.com/ajitsuper4444-arch/token-peek`; both audited
    commits pushed to `main` (push access required re-linking the GitHub
@@ -147,9 +169,13 @@ Findings, all fixed (not just logged):
 - [x] Pushed to `token-peek` on GitHub, imported to Vercel as a new
       project, verified the live URL
 - [x] Updated `config.js`'s placeholder URLs with the real deployed ones
-- [ ] Owner creates Stripe account + Payment Link, sets
-      `STRIPE_SECRET_KEY` as a Vercel env var, wires the real checkout
-      link into `index.html`
+- [ ] **Decide + owner acts**: Stripe (invite-only in India; individual
+      accounts are INR/domestic-only, so international sales need a
+      registered business) vs. Dodo Payments/Polar/Creem (built for
+      unregistered Indian individuals selling internationally) — then
+      create that account, wire up a payment link/checkout, and either
+      set `STRIPE_SECRET_KEY` as a Vercel env var or adapt
+      `api/verify-license.js` to the chosen provider's API
 - [ ] Owner creates Chrome Web Store developer account ($5) and submits
       the listing using `STORE_LISTING.md`
 - [ ] Replace the placeholder support email in `privacy.html`

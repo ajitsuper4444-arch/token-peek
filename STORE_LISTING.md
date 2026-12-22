@@ -1,7 +1,8 @@
 # Chrome Web Store listing copy (draft)
 
-Fill this in once the developer account exists (see README "Known
-blockers" #1). Nothing here is published yet.
+Copy and screenshots below are ready. **Not submitted** — submission
+itself needs the owner's $5 Chrome Web Store developer registration
+(see README "Known blockers" #1), which is deliberately not done yet.
 
 ## Title
 Token Peek — CSS & Design Token Extractor
@@ -60,12 +61,24 @@ logic ships inside the extension package; the only network call is a
 single POST of an email address to our own verification endpoint, and
 only when the user explicitly clicks "Activate" in the popup).
 
-## Screenshots needed (not yet captured)
-1. The inspector panel open on a real site, showing both computed
-   properties and custom properties
-2. The popup, showing "Inspect this page" / "Upgrade" / Pro activation
-3. A before/after of copying a value
-4. The Tailwind export output pasted into a real `tailwind.config.js`
+## Screenshots — captured (`dist/screenshots/`)
+All four captured from the real, unpacked extension running against
+real, unmodified third-party production CSS (Bootstrap 5.3.9 + Open
+Props 1.7.23) — not mockups:
+1. `real-css-bootstrap-openprops.png` — inspector panel open, showing
+   both real computed properties and real resolved `--bs-*` custom
+   properties
+2. `popup-ui.png` — the toolbar popup: "Inspect this page" / "Upgrade"
+   / Pro activation
+3. `copy-value-feedback.png` — the green "copied" feedback after
+   clicking a value row
+4. `tailwind-export-pasted.png` — the real `buildTailwindSnippet()`
+   output (fed with the real custom-property values the panel actually
+   rendered) shown pasted as a `tailwind.config.js` block
+
+Note: screenshot 4 required a Pro-entitled state — simulated locally
+via `chrome.storage.local` for this screenshot only; it never touched
+billing, Stripe, or any real account.
 
 ## Support email
 Needs a real address before submission — the placeholder in

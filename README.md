@@ -412,6 +412,37 @@ Google sign-in broken — see commit history for the detailed record of
 each). The next dated entry in this log should compare against this
 baseline, not against assumptions.
 
+### 2026-12-22, same day — distribution pivot (per owner's explicit direction)
+
+Per the owner's instruction to stop documenting platform restrictions
+and execute what's actually accessible:
+
+- **Dev.to article improved**: added the real Bootstrap-panel
+  screenshot, a direct ZIP download link, inline numbered install steps,
+  and corrected the iframe/Shadow-DOM claim (same-origin iframes now
+  work — the original post predated that work and said otherwise).
+- **README restructured**: Features/Install/Limitations/Privacy now
+  lead, ahead of the business-rationale/audit/evidence content (moved
+  behind a clear divider, not deleted).
+- **Landing page**: the ZIP download is now a prominent top-of-page
+  button, not buried in the install-steps section.
+- **New distribution channel, submitted**: [TOOOLS.design](https://www.toools.design/submission)
+  — a curated design-tools directory (323 listings in its "Design
+  Tools" category at submission time), genuinely free with no account
+  required (a plain form: URL, name, one-line description, pricing,
+  optional email/message). Submitted 2026-12-22 as "Free" (not
+  "Free + Paid" — Pro isn't purchasable yet, so "Free" is the honest
+  answer today). Confirmation received: "Thank you! Your suggestion has
+  been submitted. It may take several weeks to be reviewed and if it's
+  a match it will be published." **Status: pending review, not yet
+  listed** — next evidence snapshot should check
+  https://toools.design (or the equivalent "Design Tools" category
+  page) for whether it's live.
+- **GitHub topics/description**: still blocked (see Known blockers #8)
+  — left as a 30-second task for the owner.
+- Reddit, Hashnode, Hacker News, Indie Hackers: not retried, per
+  explicit instruction.
+
 ## Remaining work before public launch
 
 - [x] Security/code-quality audit (see section above)

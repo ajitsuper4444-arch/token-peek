@@ -46,8 +46,10 @@
   /* header */
   header.site{ position:sticky; top:0; z-index:20; background:rgba(10,12,16,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--border-soft); }
   .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:var(--maxw); margin:0 auto; }
-  .brand{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; letter-spacing:-.01em; text-decoration:none; }
-  .brand img{width:22px;height:22px;border-radius:5px}
+  .brand{ display:flex; align-items:center; gap:9px; font-size:15px; letter-spacing:-.01em; text-decoration:none; }
+  .brand .mark{ flex:none; display:block; border-radius:7px; box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 4px 10px -4px rgba(99,102,241,.55); }
+  .brand .word{ font-weight:600; }
+  .brand .word b{ font-weight:800; }
   .nav-links{ display:flex; align-items:center; gap:28px; }
   .nav-links a.navlink{ color:var(--muted); font-size:13.5px; text-decoration:none; }
   .nav-links a.navlink:hover{ color:var(--ink); }
@@ -63,29 +65,55 @@
   .btn.small{ padding:9px 14px; font-size:13px; }
 
   /* sections */
-  section{ padding:88px 0; border-bottom:1px solid var(--border-soft); }
+  section{ padding:64px 0; border-bottom:1px solid var(--border-soft); }
   section:last-of-type{ border-bottom:none; }
-  .eyebrow{ display:inline-flex; align-items:center; gap:7px; color:var(--accent-ink); background:var(--accent-soft); border:1px solid #2c2c4a; font-size:12px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; padding:5px 12px; border-radius:999px; margin-bottom:18px; }
-  h2.section-title{ font-size:28px; letter-spacing:-.015em; margin:0 0 14px; }
-  p.section-lead{ color:var(--muted); font-size:16px; max-width:620px; margin:0 0 48px; line-height:1.65; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:7px; color:var(--accent-ink); background:var(--accent-soft); border:1px solid #2c2c4a; font-size:12px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; padding:5px 12px; border-radius:999px; margin-bottom:16px; }
+  h2.section-title{ font-size:28px; letter-spacing:-.015em; margin:0 0 12px; }
+  p.section-lead{ color:var(--muted); font-size:16px; max-width:620px; margin:0 0 32px; line-height:1.65; }
 
   /* hero */
-  .hero{ padding-top:76px; padding-bottom:64px; border-bottom:1px solid var(--border-soft); position:relative; overflow:hidden; }
+  .hero{ padding-top:56px; padding-bottom:56px; border-bottom:1px solid var(--border-soft); position:relative; overflow:hidden; }
   .hero::before{
     content:""; position:absolute; inset:-200px -200px auto auto; width:600px; height:600px;
     background:radial-gradient(circle, rgba(99,102,241,.14), transparent 65%);
     pointer-events:none;
   }
-  .hero-inner{ position:relative; max-width:720px; }
-  .status-pill{ display:inline-flex; align-items:center; gap:8px; background:var(--panel); border:1px solid var(--border); color:var(--muted); font-size:12.5px; padding:6px 13px 6px 10px; border-radius:999px; margin-bottom:28px; }
+  .hero-inner{
+    position:relative; max-width:none;
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px); gap:40px; align-items:center;
+  }
+  .status-pill{ display:inline-flex; align-items:center; gap:8px; background:var(--panel); border:1px solid var(--border); color:var(--muted); font-size:12.5px; padding:6px 13px 6px 10px; border-radius:999px; margin-bottom:22px; }
   .status-pill .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent-2); flex:none; }
-  h1{ font-size:44px; line-height:1.14; letter-spacing:-.02em; margin:0 0 20px; }
+  h1{ font-size:42px; line-height:1.14; letter-spacing:-.02em; margin:0 0 18px; }
   h1 em{ font-style:normal; color:var(--accent-2); }
-  .hero p.lead{ color:var(--ink-dim); font-size:18px; line-height:1.6; margin:0 0 36px; max-width:580px; }
+  .hero p.lead{ color:var(--ink-dim); font-size:17px; line-height:1.6; margin:0 0 28px; max-width:540px; }
   .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px; }
   .hero-note{ color:var(--muted-2); font-size:13px; margin:0; }
   .hero-note a{ color:var(--muted-2); text-decoration:underline; text-underline-offset:2px; }
-  @media (max-width:640px){ h1{ font-size:32px; } .hero p.lead{ font-size:16px; } }
+
+  /* hero visual (right column) */
+  .hero-visual{ position:relative; display:flex; justify-content:center; }
+  .hero-visual::before{
+    content:""; position:absolute; inset:-10% -20%; z-index:0;
+    background:radial-gradient(closest-side, rgba(99,102,241,.22), transparent 72%);
+    pointer-events:none;
+  }
+  .hero-panel-frame{
+    position:relative; z-index:1; width:100%; max-width:300px;
+    border-radius:16px; border:1px solid #2b3144; background:#0c0f16;
+    box-shadow:0 2px 0 rgba(255,255,255,.05) inset, 0 40px 80px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(99,102,241,.08);
+    overflow:hidden;
+  }
+  .hero-panel-frame .chrome{ display:flex; gap:6px; padding:10px 12px; border-bottom:1px solid #1d2230; }
+  .hero-panel-frame .chrome span{ width:8px; height:8px; border-radius:50%; background:#2a3042; }
+  .hero-panel-frame img{ display:block; width:100%; max-height:420px; object-fit:cover; object-position:top; }
+  .hero-visual-caption{ position:absolute; left:50%; bottom:-14px; transform:translateX(-50%); z-index:2; white-space:nowrap; background:var(--panel); border:1px solid var(--border); color:var(--muted); font-size:11.5px; padding:5px 12px; border-radius:999px; box-shadow:0 10px 24px -12px rgba(0,0,0,.6); }
+  @media (max-width:900px){
+    .hero-inner{ grid-template-columns:1fr; gap:36px; }
+    .hero-visual{ order:2; }
+    .hero-panel-frame{ max-width:360px; }
+  }
+  @media (max-width:640px){ h1{ font-size:30px; } .hero p.lead{ font-size:16px; } .hero-panel-frame img{ max-height:340px; } }
 
   /* demo */
   .demo-frame{ border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:#000; box-shadow:0 30px 60px -30px rgba(0,0,0,.7); margin-bottom:18px; }
@@ -94,6 +122,7 @@
   .demo-caption p{ color:var(--muted); font-size:13.5px; margin:0; max-width:520px; }
 
   /* problem/solution */
+  section.problem-solution{ padding:44px 0; }
   .split{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
   .split h3{ font-size:16px; margin:0 0 12px; display:flex; align-items:center; gap:9px; }
   .split h3 .ic{ color:var(--muted); }
@@ -106,6 +135,14 @@
   .feature{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; }
   .feature .shot{ background:#fff; border-bottom:1px solid var(--border); aspect-ratio:16/10.5; overflow:hidden; position:relative; }
   .feature .shot img{ width:100%; height:100%; object-fit:cover; object-position:var(--pos,center top); display:block; }
+  .feature .shot.dark{ background:#0c0f16; aspect-ratio:16/13; padding:14px 0 0; display:flex; justify-content:center; }
+  .feature .shot.dark img{ width:auto; max-width:88%; height:100%; object-fit:cover; object-position:top; border-radius:8px 8px 0 0; box-shadow:0 0 0 1px #262c3c; }
+  .feature-wide{ display:grid; grid-template-columns:260px 1fr; align-items:stretch; }
+  .feature-wide .shot{ aspect-ratio:auto; height:100%; border-bottom:none; border-right:1px solid var(--border); }
+  @media (max-width:640px){
+    .feature-wide{ grid-template-columns:1fr; }
+    .feature-wide .shot{ aspect-ratio:16/10.5; height:auto; border-right:none; border-bottom:1px solid var(--border); }
+  }
   .feature .shot.code-shot{ background:#0c0f16; display:flex; align-items:center; padding:20px; }
   .feature .shot.code-shot pre{ margin:0; font-size:12.5px; line-height:1.65; color:var(--ink-dim); overflow:auto; width:100%; }
   .feature .shot.code-shot .k{ color:var(--code); }
@@ -126,6 +163,14 @@
   @media (max-width:800px){ .steps{ grid-template-columns:1fr; } }
 
   /* compatibility */
+  .install-cta{
+    display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
+    background:linear-gradient(180deg, rgba(99,102,241,.1), rgba(99,102,241,.03));
+    border:1px solid #333a66; border-radius:var(--radius); padding:24px 28px; margin-bottom:28px;
+  }
+  .install-cta .hero-cta{ margin-bottom:0; }
+  .install-cta .hero-note{ margin-top:10px; }
+  .compat-label{ color:var(--muted-2); font-size:12.5px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin:0 0 14px; }
   .compat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
   .compat-card{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:26px; }
   .compat-card .head{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
@@ -174,8 +219,18 @@
 <header class="site">
   <div class="nav">
     <a class="brand" href="#main">
-      <img src="/icons/icon48.png" alt="" width="22" height="22" />
-      Token Peek
+      <svg class="mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect width="24" height="24" rx="6.5" fill="url(#tp-mark-g)"/>
+        <path d="M7 9.5h10M12 9.5v6.3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="12" cy="7.1" r="1.15" fill="#fff"/>
+        <defs>
+          <linearGradient id="tp-mark-g" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#818cf8"/>
+            <stop offset="1" stop-color="#5457e0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="word">Token <b>Peek</b></span>
     </a>
     <nav class="nav-links">
       <a class="navlink" href="#how-it-works"><span class="navlink-text">How it works</span></a>
@@ -191,14 +246,23 @@
   <!-- HERO -->
   <section class="hero">
     <div class="container hero-inner">
-      <div class="status-pill"><span class="dot"></span> Submitted to the Microsoft Edge Add-ons store, awaiting review</div>
-      <h1>See what a CSS variable <em>actually resolves to</em> — not just its name.</h1>
-      <p class="lead">Token Peek is a free browser extension for developers. Hover or click any element on any page to see its computed CSS and the live, resolved values of every CSS custom property it uses — then copy any value, or the whole thing as JSON.</p>
-      <div class="hero-cta">
-        <a class="btn primary" href="/token-peek-extension.zip" download>Download the extension — free</a>
-        <a class="btn secondary" href="#demo">Watch the 90‑second demo</a>
+      <div>
+        <div class="status-pill"><span class="dot"></span> Submitted to the Microsoft Edge Add-ons store, awaiting review</div>
+        <h1>See what a CSS variable <em>actually resolves to</em> — not just its name.</h1>
+        <p class="lead">Token Peek is a free browser extension for developers. Hover or click any element on any page to see its computed CSS and the live, resolved values of every CSS custom property it uses — then copy any value, or the whole thing as JSON.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="/token-peek-extension.zip" download>Download the extension — free</a>
+          <a class="btn secondary" href="#demo">Watch the 90‑second demo</a>
+        </div>
+        <p class="hero-note">No account, no sign-up. <a href="#install">2-minute manual install</a> for Chrome and Edge today.</p>
       </div>
-      <p class="hero-note">No account, no sign-up. <a href="#install">2-minute manual install</a> for Chrome and Edge today.</p>
+      <div class="hero-visual">
+        <div class="hero-panel-frame">
+          <div class="chrome"><span></span><span></span><span></span></div>
+          <img src="/web/panel-crop-copy.png" alt="The actual Token Peek panel, open on a real page, showing Bootstrap's resolved --bs- custom properties with hex values and a just-copied value flashing green" loading="eager" width="386" height="530" />
+        </div>
+        <span class="hero-visual-caption">Live panel — not a mockup</span>
+      </div>
     </div>
   </section>
 
@@ -222,7 +286,7 @@
   </section>
 
   <!-- PROBLEM / SOLUTION -->
-  <section>
+  <section class="problem-solution">
     <div class="container split">
       <div>
         <h3><span class="ic">&#9888;</span> The problem</h3>
@@ -244,21 +308,21 @@
 
       <div class="feature-grid">
         <div class="feature">
-          <div class="shot" style="--pos:top"><img src="/store-assets/screenshots/01-inspect-panel-bootstrap.png" alt="Token Peek panel open on a real Bootstrap button, showing its computed CSS properties" loading="lazy" /></div>
+          <div class="shot dark"><img src="/web/panel-crop-computed.png" alt="Token Peek panel open on a real Bootstrap button, showing its computed CSS properties" loading="lazy" /></div>
           <div class="body">
             <h3>Computed styles, for real</h3>
             <p>Every value shown is what the browser actually computed for that element right now — not the source rule, not a guess.</p>
           </div>
         </div>
         <div class="feature">
-          <div class="shot" style="--pos:top"><img src="/store-assets/screenshots/real-css-bootstrap-openprops.png" alt="Token Peek resolving Bootstrap's --bs- custom properties on an unmodified compiled stylesheet" loading="lazy" /></div>
+          <div class="shot dark"><img src="/web/panel-crop-tokens.png" alt="Token Peek resolving Bootstrap's --bs- custom properties on an unmodified compiled stylesheet" loading="lazy" /></div>
           <div class="body">
             <h3>Resolved custom properties</h3>
             <p>Scans the page's own stylesheets for CSS custom properties (design tokens) and shows the current value each one resolves to for the element you clicked.</p>
           </div>
         </div>
         <div class="feature">
-          <div class="shot" style="--pos:top"><img src="/store-assets/screenshots/02-copy-feedback.png" alt="A value row in the Token Peek panel flashing green after being clicked to copy" loading="lazy" /></div>
+          <div class="shot dark"><img src="/web/panel-crop-copyflash.png" alt="A value row in the Token Peek panel flashing green after being clicked to copy" loading="lazy" /></div>
           <div class="body">
             <h3>Copy anything instantly</h3>
             <p>Click any row — colors, spacing, shadows, fonts, a <code>--bs-*</code> token — and it's on your clipboard. A quick flash confirms the copy.</p>
@@ -280,8 +344,8 @@
       </div>
 
       <div class="feature-grid" style="grid-template-columns:1fr; margin-top:20px;">
-        <div class="feature" style="grid-template-columns:260px 1fr; display:grid; align-items:stretch;">
-          <div class="shot" style="--pos:center; border-bottom:none; border-right:1px solid var(--border);"><img src="/store-assets/screenshots/04-same-origin-iframe.png" alt="Token Peek inspecting an embedded widget inside a same-origin iframe with its own stylesheet" loading="lazy" /></div>
+        <div class="feature feature-wide">
+          <div class="shot" style="--pos:center"><img src="/store-assets/screenshots/04-same-origin-iframe.png" alt="Token Peek inspecting an embedded widget inside a same-origin iframe with its own stylesheet" loading="lazy" /></div>
           <div class="body">
             <h3>Works inside same-origin iframes</h3>
             <p>Embedded widgets with their own stylesheet and their own custom properties resolve correctly too — not just the top-level page. (Cross-origin iframes and open Shadow DOM subtrees aren't supported yet — see Limitations below.)</p>
@@ -327,6 +391,17 @@
       <h2 class="section-title">Install it in about two minutes</h2>
       <p class="section-lead">Neither store listing is live yet, so today's install uses your browser's own Developer Mode on both Chrome and Edge. It's the same one downloaded ZIP file either way.</p>
 
+      <div class="install-cta">
+        <div>
+          <div class="hero-cta">
+            <a class="btn primary" href="/token-peek-extension.zip" download>Download the extension (.zip)</a>
+            <a class="btn ghost" href="https://github.com/ajitsuper4444-arch/token-peek">View source on GitHub</a>
+          </div>
+          <p class="hero-note">Free, no account. Works today in both browsers via Developer Mode — steps for each below.</p>
+        </div>
+      </div>
+
+      <p class="compat-label">Step-by-step, per browser</p>
       <div class="compat-grid">
         <div class="compat-card">
           <div class="head"><span class="name">Google Chrome</span><span class="badge manual">Manual install</span></div>
@@ -348,11 +423,6 @@
           </ol>
           <p class="fineprint">Submitted to the Microsoft Edge Add-ons store and awaiting review. Once approved, it'll install from the store directly — this page will link it the moment that's live.</p>
         </div>
-      </div>
-
-      <div class="hero-cta" style="margin-top:28px;">
-        <a class="btn primary" href="/token-peek-extension.zip" download>Download the extension (.zip)</a>
-        <a class="btn ghost" href="https://github.com/ajitsuper4444-arch/token-peek">View source on GitHub</a>
       </div>
     </div>
   </section>
